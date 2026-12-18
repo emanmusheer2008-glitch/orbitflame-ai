@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitFlame Explorer: NASA microgravity-combustion experiment cards</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f6f6; --surface: #ffffff; --text: #191919; --text2: #666666; --line: #dedede; --grid: #ececec;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --neutral: #8a8a8a; --focus: #257de0; --tint: #eef5fd;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #101010; --surface: #191919; --text: #efefef; --text2: #9c9c9c; --line: #333333; --grid: #2a2a2a;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --neutral: #8a8a8a; --focus: #338ced; --tint: #1c2a3a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 32px 0 8px; }
+h3 { font-size: 15px; margin: 0; }
+p { margin: 0 0 8px; }
+a { color: var(--focus); }
+.sub { color: var(--text2); margin-bottom: 16px; }
+.note { background: var(--tint); border: 1px solid var(--line); border-left: 4px solid var(--s1); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px; font-size: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+label.q { display: block; font-weight: 600; margin-bottom: 6px; }
+input[type=search] { width: 100%; padding: 10px 12px; font-size: 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); }
+input[type=search]:focus, button:focus-visible, summary:focus-visible, a:focus-visible, input[type=checkbox]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+button.chip { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
+button.chip[aria-pressed=true] { background: var(--tint); border-color: var(--focus); font-weight: 600; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: baseline; }
+.answer { margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--surface); }
+.answer .status { font-weight: 700; display: inline-flex; gap: 6px; align-items: center; }
+.answer ul { margin: 8px 0; padding-left: 20px; }
+.answer li { margin-bottom: 4px; }
+.tag { font-size: 12px; color: var(--text2); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; margin-right: 4px; }
+.cards { display: grid; gap: 12px; margin-top: 12px; }
+article.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+article.card header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.meta { color: var(--text2); font-size: 13px; }
+details { margin-top: 8px; }
+summary { cursor: pointer; font-size: 14px; }
+.fact { margin: 6px 0; }
+.fact b { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text2); margin-right: 6px; }
+.limit::before { content: "! "; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; background: var(--surface); }
+th, td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; }
+th { background: var(--tint); }
+.scroll { overflow-x: auto; }
+.empty { color: var(--text2); font-style: italic; }
+.chartbox { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; position: relative; }
+.chartbox svg[role=img] { width: 100%; height: auto; display: block; }
+.legend svg { vertical-align: -2px; }
+.chartbox svg[role=img] text { fill: var(--text); font: 12px system-ui, sans-serif; }
+.chartbox svg[role=img] .dim { fill: var(--text2); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 8px; font-size: 13px; }
+.toggle { margin-top: 8px; font-size: 13px; }
+#tip { position: fixed; pointer-events: none; z-index: 5; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; max-width: 280px; box-shadow: 0 2px 8px rgba(0,0,0,.2); display: none; }
+footer { margin-top: 40px; font-size: 13px; color: var(--text2); }
+.sr { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>OrbitFlame Explorer</h1>
+  <p class="sub">Search 24 curated cards on NASA microgravity-combustion research. Every statement links to the NASA page or paper it came from.</p>
+  <div class="note"><b>Prototype.</b> Built in December 2026, after NASA Space Apps 2026, with AI assistance. It was not part of a Space Apps submission. The cards were written from public NASA pages and two journal papers and have not yet been checked by a human against the originals, so open the source link before relying on a fact. This is a research aid, not fire-safety advice.</div>
+
+  <section class="panel" aria-labelledby="qlabel">
+    <label class="q" id="qlabel" for="q">Ask a question or search by name</label>
+    <input id="q" type="search" placeholder="for example: Which experiment found cool flames?" autocomplete="off">
+    <div class="chips" id="examples" aria-label="Example questions"></div>
+    <div class="chips" id="facets" role="group" aria-label="Filter by facility"></div>
+    <div id="answer" aria-live="polite"></div>
+  </section>
+
+  <h2 id="resh">Cards</h2>
+  <div id="results" class="cards"></div>
+
+  <section id="cmp" hidden>
+    <h2>Compare</h2>
+    <p class="meta">Tick up to three cards. Empty cells mean the sources read do not state that field.</p>
+    <div class="scroll" id="cmptable"></div>
+  </section>
+
+  <h2>When did these experiments run?</h2>
+  <p class="meta">Only cards whose sources state a year range appear here. Bars span whole calendar years, so a single-year bar can be a few days or months.</p>
+  <div class="chartbox" id="timeline"></div>
+
+  <h2>What do the sources state?</h2>
+  <p class="meta">A filled square means at least one sourced fact exists for that field on that card. Hollow means nothing stated in the sources read. This shows the gaps in the curated cards, not what NASA knows.</p>
+  <div class="chartbox" id="matrix"></div>
+
+  <footer>
+    <p>Method: BM25 keyword search with a light stemmer and a few synonyms, name-phrase boost, and a coverage check that makes the tool decline questions its cards cannot answer. The same logic runs in Python (<code>src/orbitflame</code>) and here in JavaScript. See the repository docs for limits and evaluation results.</p>
+    <p>Independent student project, not an official NASA product. NASA information is credited to its sources.</p>
+  </footer>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+/*__ENGINE__*/
+</script>
+<script>
+var DATA = /*__DATA__*/null;
+var CFG = /*__CFG__*/null;
+</script>
+<script>
+(function () {
+  var idx = new OrbitEngine.Index(DATA.cards, CFG);
+  var byId = {}; DATA.cards.forEach(function (c) { byId[c.id] = c; });
+  var COLORS = { "CIR": "var(--s1)", "MSG": "var(--s2)", "Cygnus": "var(--s3)", "other": "var(--neutral)", "Lunar surface": "var(--neutral)" };
+  var FACILITY_LABEL = { "CIR": "Combustion Integrated Rack", "MSG": "Microgravity Science Glovebox", "Cygnus": "Cygnus spacecraft", "other": "Other", "Lunar surface": "Other" };
+  var FACETS = ["All", "CIR", "MSG", "Cygnus", "Other"];
+  var FIELD_ORDER = ["purpose", "where", "dates", "materials", "conditions", "measurements", "findings", "people", "data"];
+  var EXAMPLES = ["Which experiment found cool flames?", "Who led Saffire VI?", "What did FLARE find?", "What caused the Mir space station fire in 1997?"];
+  var state = { facet: "All", q: "", picked: [] };
+  var $ = function (id) { return document.getElementById(id); };
+  var tip = $("tip");
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function facetOf(c) { return (c.facility === "CIR" || c.facility === "MSG" || c.facility === "Cygnus") ? c.facility : "Other"; }
+  function color(c) { return COLORS[c.facility] || "var(--neutral)"; }
+  function srcLink(id) { var s = DATA.sources[id]; return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.title + " (" + s.publisher + ")") + '">' + esc(id.replace(/^s_/, "")) + "</a>"; }
+  function factHtml(f) { return '<p class="fact"><b>' + esc(f.field) + "</b>" + esc(f.text) + " [" + srcLink(f.source) + "]</p>"; }
+
+  function cardHtml(c, note) {
+    var stated = c.facts.map(function (f) { return f.field; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+    var facts = c.facts.map(factHtml).join("");
+    var limits = (c.limits || []).map(function (l) { return '<p class="fact limit">' + esc(l) + "</p>"; }).join("");
+    var picked = state.picked.indexOf(c.id) !== -1 ? " checked" : "";
+    return '<article class="card"><header><div><h3>' + esc(c.name) + '</h3><div class="meta">' + esc(c.full_name) + "</div></div>" +
+      '<label class="meta"><input type="checkbox" data-pick="' + esc(c.id) + '"' + picked + "> compare</label></header>" +
+      '<p class="meta"><span class="sw" style="background:' + color(c) + '"></span>' + esc(FACILITY_LABEL[c.facility] || c.facility) + " &middot; " + esc(c.kind.replace("_", " ")) + (note ? " &middot; " + esc(note) : "") + "</p>" +
+      "<p>" + esc(c.summary) + "</p>" +
+      '<p class="meta">Sourced facts on: ' + stated.map(function (s) { return '<span class="tag">' + esc(s) + "</span>"; }).join("") + "</p>" +
+      "<details><summary>Facts and sources (" + c.facts.length + ")</summary>" + facts + limits + "</details></article>";
+  }
+
+  function render() {
+    var q = state.q.trim(), list, heading = "Cards", a = "";
+    if (q) {
+      var ans = OrbitEngine.ask(idx, q);
+      var icon = { answered: "\u2713 Answered from a card", field_missing: "! Not stated in the sources read", declined: "\u2715 Declined: no card covers this question" }[ans.status];
+      var body = "<p>" + esc(ans.message) + "</p>";
+      if (ans.facts.length) body += "<ul>" + ans.facts.map(function (f) { return "<li><b>" + esc(f.field) + ":</b> " + esc(f.text) + " [" + srcLink(f.source) + "]</li>"; }).join("") + "</ul>";
+      if (ans.card && ans.card.limits.length && ans.status !== "declined") body += ans.card.limits.map(function (l) { return '<p class="meta limit">' + esc(l) + "</p>"; }).join("");
+      a = '<div class="answer"><div class="status">' + icon + "</div>" + body + "</div>";
+      var hits = idx.search(q, 8).map(function (h) { return h.card; });
+      list = hits.filter(function (c) { return state.facet === "All" || facetOf(c) === state.facet; });
+      heading = ans.status === "declined" ? "Closest cards (ranking only, not an answer)" : "Matching cards";
+    } else {
+      list = DATA.cards.filter(function (c) { return state.facet === "All" || facetOf(c) === state.facet; });
+      heading = "All cards (" + list.length + ")";
+    }
+    $("answer").innerHTML = a;
+    $("resh").textContent = heading;
+    $("results").innerHTML = list.length ? list.map(function (c) { return cardHtml(c); }).join("") : '<p class="empty">No cards in this facility match.</p>';
+    renderCompare();
+  }
+
+  function renderCompare() {
+    var ids = state.picked, box = $("cmp");
+    if (ids.length < 2) { box.hidden = true; return; }
+    box.hidden = false;
+    var cards = ids.map(function (i) { return byId[i]; });
+    var rows = FIELD_ORDER.map(function (f) {
+      var cells = cards.map(function (c) {
+        var fs = c.facts.filter(function (x) { return x.field === f; });
+        return fs.length ? "<td>" + fs.map(function (x) { return esc(x.text) + " [" + srcLink(x.source) + "]"; }).join("<br><br>") + "</td>" : '<td class="empty">not stated</td>';
+      });
+      return cards.some(function (c) { return c.facts.some(function (x) { return x.field === f; }); }) ? "<tr><th scope='row'>" + f + "</th>" + cells.join("") + "</tr>" : "";
+    }).join("");
+    $("cmptable").innerHTML = "<table><thead><tr><th></th>" + cards.map(function (c) { return "<th>" + esc(c.name) + "</th>"; }).join("") + "</tr></thead><tbody>" + rows + "</tbody></table>";
+  }
+
+  /* ---------- charts ---------- */
+  function showTip(ev, html) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = Math.min(ev.clientX + 12, window.innerWidth - 300) + "px"; tip.style.top = (ev.clientY + 12) + "px"; }
+  function hideTip() { tip.style.display = "none"; }
+  function hover(el, html) { el.addEventListener("mousemove", function (e) { showTip(e, html); }); el.addEventListener("mouseleave", hideTip); }
+
+  function timeline() {
+    var items = DATA.cards.filter(function (c) { return c.years && (c.kind === "experiment" || c.kind === "experiment_series"); })
+      .sort(function (a, b) { return a.years[0] - b.years[0] || a.years[1] - b.years[1]; });
+    var missing = DATA.cards.filter(function (c) { return !c.years && (c.kind === "experiment" || c.kind === "experiment_series" || c.kind === "planned"); }).length;
+    var W = 780, L = 190, R = 110, T = 28, row = 34, y0 = 2008, y1 = 2025, H = T + items.length * row + 24;
+    var x = function (yr) { return L + (yr - y0) / (y1 - y0) * (W - L - R); };
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Timeline of experiments with stated years">';
+    for (var yr = y0; yr <= y1; yr += 2) {
+      svg += '<line x1="' + x(yr) + '" x2="' + x(yr) + '" y1="' + (T - 6) + '" y2="' + (H - 20) + '" stroke="var(--grid)"/><text class="dim" x="' + x(yr) + '" y="' + (T - 12) + '" text-anchor="middle">' + yr + "</text>";
+    }
+    items.forEach(function (c, i) {
+      var y = T + i * row + 6, xs = x(c.years[0]), xe = x(c.years[1] + 1);
+      svg += '<text x="' + (L - 10) + '" y="' + (y + 12) + '" text-anchor="end">' + esc(c.name) + "</text>";
+      svg += '<rect data-tl="' + c.id + '" x="' + xs + '" y="' + y + '" width="' + Math.max(xe - xs, 8) + '" height="16" rx="4" fill="' + color(c) + '"><title>' + esc(c.name + ": " + c.years[0] + (c.years[1] !== c.years[0] ? " to " + c.years[1] : "")) + "</title></rect>";
+      svg += '<text class="dim" x="' + (Math.max(xe, xs + 8) + 6) + '" y="' + (y + 12) + '">' + c.years[0] + (c.years[1] !== c.years[0] ? "\u2013" + c.years[1] : "") + "</text>";
+    });
+    svg += "</svg>";
+    var legend = '<div class="legend">' + ["CIR", "MSG", "Cygnus"].map(function (f) { return '<span><span class="sw" style="background:' + COLORS[f] + '"></span>' + FACILITY_LABEL[f] + "</span>"; }).join("") + "</div>";
+    var table = '<table><thead><tr><th>Card</th><th>Facility</th><th>Years</th><th>Basis</th></tr></thead><tbody>' + items.map(function (c) { return "<tr><td>" + esc(c.name) + "</td><td>" + esc(c.facility) + "</td><td>" + c.years.join(" to ") + "</td><td>" + esc(c.years_note) + "</td></tr>"; }).join("") + "</tbody></table>";
+    $("timeline").innerHTML = legend + svg + '<p class="meta">' + missing + " other experiment cards have no stated dates in the sources read, so they are not drawn.</p>" +
+      '<details class="toggle"><summary>View as table</summary><div class="scroll">' + table + "</div></details>";
+    Array.prototype.forEach.call($("timeline").querySelectorAll("rect[data-tl]"), function (r) {
+      var c = byId[r.getAttribute("data-tl")];
+      hover(r, "<b>" + esc(c.name) + "</b><br>" + c.years.join(" to ") + "<br>" + esc(c.years_note));
+    });
+  }
+
+  function matrix() {
+    var cols = ["purpose", "where", "dates", "materials", "conditions", "measurements", "findings", "people"];
+    var rows = DATA.cards, L = 190, cw = 92, T = 70, rh = 22, W = L + cols.length * cw + 10, H = T + rows.length * rh + 12;
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Which fields each card states">';
+    cols.forEach(function (f, j) {
+      var n = rows.filter(function (c) { return c.facts.some(function (x) { return x.field === f; }); }).length;
+      svg += '<text x="' + (L + j * cw + cw / 2) + '" y="30" text-anchor="middle">' + f + '</text><text class="dim" x="' + (L + j * cw + cw / 2) + '" y="48" text-anchor="middle">' + n + " of " + rows.length + "</text>";
+    });
+    rows.forEach(function (c, i) {
+      var y = T + i * rh;
+      svg += '<text x="' + (L - 10) + '" y="' + (y + 14) + '" text-anchor="end">' + esc(c.name) + "</text>";
+      cols.forEach(function (f, j) {
+        var k = c.facts.filter(function (x) { return x.field === f; }).length, cx = L + j * cw + cw / 2 - 8;
+        svg += k ? '<rect data-mx="' + c.id + "|" + f + "|" + k + '" x="' + cx + '" y="' + (y + 2) + '" width="16" height="16" rx="3" fill="var(--s1)"><title>' + esc(c.name + ", " + f + ": " + k + " sourced fact" + (k > 1 ? "s" : "")) + "</title></rect>"
+                   : '<rect data-mx="' + c.id + "|" + f + '|0" x="' + (cx + .5) + '" y="' + (y + 2.5) + '" width="15" height="15" rx="3" fill="none" stroke="var(--text2)" stroke-width="1"><title>' + esc(c.name + ", " + f + ": not stated in the sources read") + "</title></rect>";
+      });
+    });
+    svg += "</svg>";
+    var legend = '<div class="legend"><span><svg width="14" height="14" aria-hidden="true"><rect x="0" y="0" width="14" height="14" rx="3" fill="var(--s1)"/></svg> stated</span><span><svg width="14" height="14" aria-hidden="true"><rect x=".5" y=".5" width="13" height="13" rx="3" fill="none" stroke="var(--text2)"/></svg> not stated in the sources read</span></div>';
+    var table = "<table><thead><tr><th>Card</th>" + cols.map(function (f) { return "<th>" + f + "</th>"; }).join("") + "</tr></thead><tbody>" + rows.map(function (c) {
+      return "<tr><td>" + esc(c.name) + "</td>" + cols.map(function (f) { var k = c.facts.filter(function (x) { return x.field === f; }).length; return "<td>" + (k || "&ndash;") + "</td>"; }).join("") + "</tr>";
+    }).join("") + "</tbody></table>";
+    $("matrix").innerHTML = legend + svg + '<details class="toggle"><summary>View as table (number of sourced facts)</summary><div class="scroll">' + table + "</div></details>";
+    Array.prototype.forEach.call($("matrix").querySelectorAll("rect[data-mx]"), function (r) {
+      var p = r.getAttribute("data-mx").split("|"), c = byId[p[0]];
+      hover(r, "<b>" + esc(c.name) + "</b><br>" + p[1] + ": " + (+p[2] ? p[2] + " sourced fact" + (+p[2] > 1 ? "s" : "") : "not stated in the sources read"));
+    });
+  }
+
+  /* ---------- wiring ---------- */
+  $("examples").innerHTML = '<span class="meta">Try:</span>' + EXAMPLES.map(function (e) { return '<button class="chip" type="button" data-ex="' + esc(e) + '">' + esc(e) + "</button>"; }).join("");
+  $("facets").innerHTML = '<span class="meta">Facility:</span>' + FACETS.map(function (f) {
+    var sw = COLORS[f] ? '<span class="sw" style="background:' + COLORS[f] + '"></span>' : "";
+    return '<button class="chip" type="button" data-facet="' + f + '" aria-pressed="' + (f === state.facet) + '">' + sw + f + "</button>";
+  }).join("");
+  $("examples").addEventListener("click", function (e) { var b = e.target.closest("[data-ex]"); if (b) { $("q").value = b.getAttribute("data-ex"); state.q = $("q").value; render(); } });
+  $("facets").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-facet]"); if (!b) return;
+    state.facet = b.getAttribute("data-facet");
+    Array.prototype.forEach.call($("facets").querySelectorAll("[data-facet]"), function (x) { x.setAttribute("aria-pressed", x === b); });
+    render();
+  });
+  $("q").addEventListener("input", function () { state.q = this.value; render(); });
+  $("results").addEventListener("change", function (e) {
+    var id = e.target.getAttribute("data-pick"); if (!id) return;
+    var at = state.picked.indexOf(id);
+    if (e.target.checked && at === -1) { if (state.picked.length >= 3) { e.target.checked = false; return; } state.picked.push(id); }
+    if (!e.target.checked && at !== -1) state.picked.splice(at, 1);
+    renderCompare();
+  });
+  render(); timeline(); matrix();
+})();
+</script>
+</body>
+</html>

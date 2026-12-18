@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitFlame Explorer: NASA microgravity-combustion experiment cards</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f6f6; --surface: #ffffff; --text: #191919; --text2: #666666; --line: #dedede; --grid: #ececec;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --neutral: #8a8a8a; --focus: #257de0; --tint: #eef5fd;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #101010; --surface: #191919; --text: #efefef; --text2: #9c9c9c; --line: #333333; --grid: #2a2a2a;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --neutral: #8a8a8a; --focus: #338ced; --tint: #1c2a3a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 32px 0 8px; }
+h3 { font-size: 15px; margin: 0; }
+p { margin: 0 0 8px; }
+a { color: var(--focus); }
+.sub { color: var(--text2); margin-bottom: 16px; }
+.note { background: var(--tint); border: 1px solid var(--line); border-left: 4px solid var(--s1); border-radius: 6px; padding: 10px 14px; margin-bottom: 20px; font-size: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+label.q { display: block; font-weight: 600; margin-bottom: 6px; }
+input[type=search] { width: 100%; padding: 10px 12px; font-size: 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); }
+input[type=search]:focus, button:focus-visible, summary:focus-visible, a:focus-visible, input[type=checkbox]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+button.chip { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
+button.chip[aria-pressed=true] { background: var(--tint); border-color: var(--focus); font-weight: 600; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: baseline; }
+.answer { margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--surface); }
+.answer .status { font-weight: 700; display: inline-flex; gap: 6px; align-items: center; }
+.answer ul { margin: 8px 0; padding-left: 20px; }
+.answer li { margin-bottom: 4px; }
+.tag { font-size: 12px; color: var(--text2); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; margin-right: 4px; }
+.cards { display: grid; gap: 12px; margin-top: 12px; }
+article.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+article.card header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.meta { color: var(--text2); font-size: 13px; }
+details { margin-top: 8px; }
+summary { cursor: pointer; font-size: 14px; }
+.fact { margin: 6px 0; }
+.fact b { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text2); margin-right: 6px; }
+.limit::before { content: "! "; font-weight: 700; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; background: var(--surface); }
+th, td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; }
+th { background: var(--tint); }
+.scroll { overflow-x: auto; }
+.empty { color: var(--text2); font-style: italic; }
+.chartbox { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; position: relative; }
+.chartbox svg[role=img] { width: 100%; height: auto; display: block; }
+.legend svg { vertical-align: -2px; }
+.chartbox svg[role=img] text { fill: var(--text); font: 12px system-ui, sans-serif; }
+.chartbox svg[role=img] .dim { fill: var(--text2); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 8px; font-size: 13px; }
+.toggle { margin-top: 8px; font-size: 13px; }
+#tip { position: fixed; pointer-events: none; z-index: 5; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; max-width: 280px; box-shadow: 0 2px 8px rgba(0,0,0,.2); display: none; }
+footer { margin-top: 40px; font-size: 13px; color: var(--text2); }
+.sr { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>OrbitFlame Explorer</h1>
+  <p class="sub">Search 24 curated cards on NASA microgravity-combustion research. Every statement links to the NASA page or paper it came from.</p>
+  <div class="note"><b>Prototype.</b> Built in December 2026, after NASA Space Apps 2026, with AI assistance. It was not part of a Space Apps submission. The cards were written from public NASA pages and two journal papers and have not yet been checked by a human against the originals, so open the source link before relying on a fact. This is a research aid, not fire-safety advice.</div>
+
+  <section class="panel" aria-labelledby="qlabel">
+    <label class="q" id="qlabel" for="q">Ask a question or search by name</label>
+    <input id="q" type="search" placeholder="for example: Which experiment found cool flames?" autocomplete="off">
+    <div class="chips" id="examples" aria-label="Example questions"></div>
+    <div class="chips" id="facets" role="group" aria-label="Filter by facility"></div>
+    <div id="answer" aria-live="polite"></div>
+  </section>
+
+  <h2 id="resh">Cards</h2>
+  <div id="results" class="cards"></div>
+
+  <section id="cmp" hidden>
+    <h2>Compare</h2>
+    <p class="meta">Tick up to three cards. Empty cells mean the sources read do not state that field.</p>
+    <div class="scroll" id="cmptable"></div>
+  </section>
+
+  <h2>When did these experiments run?</h2>
+  <p class="meta">Only cards whose sources state a year range appear here. Bars span whole calendar years, so a single-year bar can be a few days or months.</p>
+  <div class="chartbox" id="timeline"></div>
+
+  <h2>What do the sources state?</h2>
+  <p class="meta">A filled square means at least one sourced fact exists for that field on that card. Hollow means nothing stated in the sources read. This shows the gaps in the curated cards, not what NASA knows.</p>
+  <div class="chartbox" id="matrix"></div>
+
+  <footer>
+    <p>Method: BM25 keyword search with a light stemmer and a few synonyms, name-phrase boost, and a coverage check that makes the tool decline questions its cards cannot answer. The same logic runs in Python (<code>src/orbitflame</code>) and here in JavaScript. See the repository docs for limits and evaluation results.</p>
+    <p>Independent student project, not an official NASA product. NASA information is credited to its sources.</p>
+  </footer>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+/* OrbitFlame search engine in JavaScript.
+ * A line-by-line port of src/orbitflame/{text,search,answer}.py so the dashboard
+ * ranks cards the same way the Python code does. tests/test_dashboard_parity.py
+ * checks that. Works in the browser (global OrbitEngine) and in Node (require). */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.OrbitEngine = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  function normalizeNames(text, names) {
+    var re = new RegExp("\\b(" + names.join("|") + ")[\\s-]*(i{1,3}|iv|vi|v|[0-9]+j?)\\b", "g");
+    return text.toLowerCase().replace(re, "$1-$2");
+  }
+
+  function endsWithAny(w, list) {
+    return list.some(function (s) { return w.endsWith(s); });
+  }
+
+  function stem(word) {
+    if (word.length <= 3 || word.indexOf("-") !== -1) return word;
+    if (endsWithAny(word, ["ies", "ied"])) word = word.slice(0, -3) + "y";
+    else if (word.endsWith("ing") && word.length > 5) word = word.slice(0, -3);
+    else if (word.endsWith("ed") && word.length > 4) word = word.slice(0, -2);
+    else if (endsWithAny(word, ["ses", "xes"])) word = word.slice(0, -2);
+    else if (word.endsWith("s") && !endsWithAny(word, ["ss", "us", "is"])) word = word.slice(0, -1);
+    if (word.endsWith("e") && word.length > 3) word = word.slice(0, -1);
+    return word;
+  }
+
+  function words(text, cfg) {
+    return normalizeNames(text, cfg.name_patterns).match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) || [];
+  }
+
+  function tokens(text, cfg, dropStop) {
+    var stop = dropStop === false ? new Set() : new Set(cfg.stopwords);
+    var out = [];
+    words(text, cfg).forEach(function (w) {
+      if (stop.has(w)) return;
+      out.push(stem(w));
+      if (w.indexOf("-") !== -1) {
+        w.split("-").forEach(function (p) { if (!stop.has(p)) out.push(stem(p)); });
+      }
+    });
+    return out;
+  }
+
+  function cardCounts(card, cfg) {
+    var w = cfg.field_weights;
+    var parts = [
+      [card.name + " " + card.full_name, w.name],
+      [(card.aliases || []).join(" "), w.aliases],
+      [(card.tags || []).join(" "), w.tags],
+      [card.facility, w.facility],
+      [card.summary, w.summary],
+      [card.facts.map(function (f) { return f.text; }).join(" "), w.facts]
+    ];
+    var counts = new Map();
+    parts.forEach(function (p) {
+      tokens(p[0], cfg).forEach(function (t) { counts.set(t, (counts.get(t) || 0) + p[1]); });
+    });
+    return counts;
+  }
+
+  function namePhrases(card, cfg) {
+    var names = [card.name, card.full_name].concat(card.aliases || []);
+    var out = [];
+    names.forEach(function (n) {
+      if (n.length >= 3) out.push(" " + words(n, cfg).join(" ") + " ");
+    });
+    return out;
+  }
+
+  function Index(cards, cfg) {
+    this.cfg = cfg;
+    this.cards = cards;
+    this.docs = cards.map(function (c) { return cardCounts(c, cfg); });
+    this.lengths = this.docs.map(function (d) { var s = 0; d.forEach(function (v) { s += v; }); return s; });
+    this.avgLen = this.lengths.reduce(function (a, b) { return a + b; }, 0) / this.lengths.length;
+    this.phrases = cards.map(function (c) { return namePhrases(c, cfg); });
+    var n = this.docs.length, df = new Map();
+    this.docs.forEach(function (d) { d.forEach(function (_, t) { df.set(t, (df.get(t) || 0) + 1); }); });
+    this.idf = new Map();
+    this.maxIdf = 0;
+    var self = this;
+    df.forEach(function (c, t) {
+      var v = Math.log(1 + (n - c + 0.5) / (c + 0.5));
+      self.idf.set(t, v);
+      if (v > self.maxIdf) self.maxIdf = v;
+    });
+  }
+
+  Index.prototype.queryTokens = function (query) {
+    var cfg = this.cfg, base = tokens(query, cfg), extra = [];
+    base.forEach(function (t) {
+      extra = extra.concat(tokens((cfg.synonyms[t] || []).join(" "), cfg));
+    });
+    return { base: base, extra: extra };
+  };
+
+  Index.prototype.search = function (query, k) {
+    k = k || 5;
+    var q = this.queryTokens(query), terms = q.base.concat(q.extra);
+    var k1 = this.cfg.bm25.k1, b = this.cfg.bm25.b;
+    var padded = " " + words(query, this.cfg).join(" ") + " ";
+    var hits = [];
+    for (var i = 0; i < this.docs.length; i++) {
+      var score = 0, doc = this.docs[i];
+      if (this.phrases[i].some(function (p) { return padded.indexOf(p) !== -1; })) score += this.cfg.name_boost;
+      for (var j = 0; j < terms.length; j++) {
+        var tf = doc.get(terms[j]) || 0;
+        if (tf) {
+          var norm = tf * (k1 + 1) / (tf + k1 * (1 - b + b * this.lengths[i] / this.avgLen));
+          score += this.idf.get(terms[j]) * norm;
+        }
+      }
+      if (score > 0) {
+        var matched = Array.from(new Set(q.base.filter(function (t) { return doc.has(t); }))).sort();
+        hits.push({ card: this.cards[i], index: i, score: score, matched: matched });
+      }
+    }
+    hits.sort(function (a, b2) { return b2.score - a.score || (a.card.id < b2.card.id ? -1 : 1); });
+    return hits.slice(0, k);
+  };
+
+  Index.prototype.matchedRatio = function (query, i) {
+    var base = this.queryTokens(query).base;
+    if (!base.length) return 0;
+    var cfg = this.cfg, doc = this.docs[i], total = 0, found = 0, self = this;
+    Array.from(new Set(base)).forEach(function (t) {
+      var weight = self.idf.has(t) ? self.idf.get(t) : self.maxIdf;
+      total += weight;
+      var alts = [t].concat(tokens((cfg.synonyms[t] || []).join(" "), cfg));
+      if (alts.some(function (a) { return doc.has(a); })) found += weight;
+    });
+    return found / total;
+  };
+
+  function detectFields(query, cfg) {
+    var ws = new Set(words(query, cfg));
+    return Object.keys(cfg.intents).filter(function (f) {
+      return cfg.intents[f].some(function (w) { return ws.has(w); });
+    });
+  }
+
+  function factsFor(card, field) {
+    return card.facts.filter(function (f) { return f.field === field; });
+  }
+
+  function ask(index, query) {
+    var cfg = index.cfg, hits = index.search(query, 4);
+    if (!hits.length) return { status: "declined", related: [], facts: [], missing: [], message: "No curated card matches this question." };
+    var top = hits[0], ratio = index.matchedRatio(query, top.index);
+    var others = hits.slice(1, 3).map(function (h) { return h.card; });
+    if (ratio < cfg.abstain.min_matched_ratio) {
+      return { status: "declined", related: [top.card].concat(others), facts: [], missing: [],
+        message: "No card covers enough of this question to answer from its sources. The closest cards are listed, but they are not an answer." };
+    }
+    var wanted = detectFields(query, cfg), facts, missing = [];
+    if (wanted.length) {
+      facts = [];
+      wanted.forEach(function (n) { facts = facts.concat(factsFor(top.card, n)); });
+      missing = wanted.filter(function (n) { return !factsFor(top.card, n).length; });
+      if (!facts.length) {
+        return { status: "field_missing", card: top.card, facts: [], missing: missing, related: others,
+          message: top.card.name + ": the sources read do not state its " + missing.join(", ") + "." };
+      }
+    } else {
+      facts = top.card.facts.filter(function (f) { return f.field === "purpose" || f.field === "findings"; }).slice(0, 3);
+      if (!facts.length) facts = top.card.facts.slice(0, 3);
+    }
+    return { status: "answered", card: top.card, facts: facts, missing: missing, related: others,
+      message: "From the card for " + top.card.name + "." };
+  }
+
+  return { Index: Index, ask: ask, tokens: tokens, stem: stem, words: words, detectFields: detectFields };
+});
+
+</script>
+<script>
+var DATA = {"meta":{"title":"OrbitFlame experiment cards","curated":"2026-12","scope":"24 cards about NASA microgravity combustion and spacecraft fire safety research, written from public NASA pages and two journal papers.","method":"Each fact is a short paraphrase of one source and carries that source's id. A field is filled only when a source states it; otherwise the card has no fact for that field. Pages were read through an AI-assisted fetch and summary, so open the source link before relying on any fact.","human_verified":false,"fields":["purpose","where","dates","materials","conditions","measurements","findings","people","data","context"]},"sources":{"s_saffire_i":{"title":"NASA Ignites Fire Experiment Aboard Space Cargo Ship","publisher":"NASA Glenn","kind":"nasa_article","url":"https://www.nasa.gov/centers-and-facilities/glenn/nasa-ignites-fire-experiment-aboard-space-cargo-ship/"},"s_saffire_final":{"title":"Flame Burns Out on NASA's Long-Running Spacecraft Fire Experiment","publisher":"NASA","kind":"nasa_article","url":"https://www.nasa.gov/humans-in-space/flame-burns-out-on-nasas-long-running-spacecraft-fire-experiment/"},"s_saffire45":{"title":"Fire Safety Implications of Preliminary Results from Saffire IV and V Experiments on Large Scale Spacecraft Fires (ICES-2021-266)","publisher":"NASA Technical Reports Server","kind":"ntrs_record","url":"https://ntrs.nasa.gov/citations/20210011521"},"s_saffire6":{"title":"Preliminary Results from the Saffire VI Experiment (ICES-2024-365)","publisher":"NASA Technical Reports Server","kind":"ntrs_record","url":"https://ntrs.nasa.gov/citations/20240002981"},"s_saffire_bg":{"title":"Preliminary Results from the Saffire VI Experiment (ICES 2024 presentation)","publisher":"NASA Technical Reports Server","kind":"ntrs_record","url":"https://ntrs.nasa.gov/citations/20240007488"},"s_studying":{"title":"Studying Combustion and Fire Safety","publisher":"NASA","kind":"nasa_article","url":"https://www.nasa.gov/missions/station/studying-combustion-and-fire-safety/"},"s_why":{"title":"Why NASA is studying flames in space (Oct 2024)","publisher":"NASA Science","kind":"nasa_article","url":"https://science.nasa.gov/?p=426601"},"s_acme":{"title":"ACME mission page","publisher":"NASA Science","kind":"nasa_article","url":"https://science.nasa.gov/mission/acme"},"s_acme_inv":{"title":"Advanced Combustion Microgravity Experiment (ACME) Facility","publisher":"NASA Science","kind":"nasa_article","url":"https://science.nasa.gov/biological-physical/investigations/acme/"},"s_acme_fact":{"title":"ACME fact sheet (PDF)","publisher":"NASA","kind":"nasa_article","url":"https://www.nasa.gov/wp-content/uploads/2025/07/advanced-combustion-via-microgravity-experiments-acme.pdf"},"s_acme_end":{"title":"ACME: Advanced Combustion via Microgravity Experiments (meeting abstract)","publisher":"NASA Technical Reports Server","kind":"ntrs_record","url":"https://ntrs.nasa.gov/citations/20220015583"},"s_cfig":{"title":"Cool Flames Created During a First for International Space Station Research","publisher":"NASA","kind":"nasa_article","url":"https://www.nasa.gov/mission_pages/station/research/news/Cool_Flames_First_for_ISS"},"s_acme_news":{"title":"NASA news item listing the six ACME experiments","publisher":"NASA","kind":"nasa_article","url":"https://www.nasa.gov/?p=96465"},"s_flex_tp":{"title":"Detailed Results from the Flame Extinguishment Experiment (FLEX) March 2009 to December 2011 (NASA/TP-2015-216046)","publisher":"NASA Technical Reports Server","kind":"ntrs_record","url":"https://ntrs.nasa.gov/citations/20150023456"},"s_flex_will":{"title":"MDCA-FLEX research summary","publisher":"NASA Technical Reports Server","kind":"ntrs_record","url":"https://ntrs.nasa.gov/citations/20090014812"},"s_flex_paper":{"title":"First results from isolated droplet combustion experiments on the ISS (FLEX overview)","publisher":"Microgravity Science and Technology (Springer)","kind":"journal","url":"https://link.springer.com/doi/10.1007/s12217-014-9372-2"},"s_ucsd":{"title":"How do you fight fire in space? Experiments provide some answers","publisher":"UC San Diego","kind":"university_news","url":"https://today.ucsd.edu/story/how_do_you_fight_fire_in_space_experiments_provide_some_answers"},"s_gipoc":{"title":"ISS Fluids and Combustion Facility: Combustion Integrated Rack Operations","publisher":"NASA Glenn Payload Operations Center","kind":"nasa_article","url":"https://gipoc.grc.nasa.gov/wp/fcf-cir"},"s_sofie":{"title":"Solid Fuel Ignition and Extinction (SoFIE) Project on ISS","publisher":"NASA Technical Reports Server","kind":"ntrs_record","url":"https://ntrs.nasa.gov/citations/20200000361"},"s_bass_news":{"title":"NASA station research news on BASS-II","publisher":"NASA","kind":"nasa_article","url":"https://www.nasa.gov/?p=73941"},"s_bass_ntrs":{"title":"Burning and Suppression of Solids-II (BASS-II) Summary Report","publisher":"NASA Technical Reports Server","kind":"ntrs_record","url":"https://ntrs.nasa.gov/citations/20210011385"},"s_bass_obj":{"title":"Combustion of Solids in Microgravity: Results from the BASS-II Experiment","publisher":"NASA Technical Reports Server","kind":"ntrs_record","url":"https://ntrs.nasa.gov/citations/20160000593"},"s_bass1":{"title":"BASS (Burning and Suppression of Solids) results presentation","publisher":"NASA Technical Reports Server","kind":"ntrs_record","url":"https://ntrs.nasa.gov/citations/20140011099"},"s_sci_rep":{"title":"The Effect of Gravity on Flame Spread over PMMA Cylinders (Scientific Reports, 2018)","publisher":"Scientific Reports (Springer Nature)","kind":"journal","url":"https://link.springer.com/10.1038/s41598-017-18398-4"},"s_li_ices":{"title":"Effects of Confinement on Flame Spread in Microgravity (ICES-2020-407)","publisher":"NSF Public Access Repository","kind":"journal","url":"https://par.nsf.gov/servlets/purl/10205846"},"s_cir":{"title":"Fire and Flame Research in the International Space Station's Combustion Integrated Rack","publisher":"NASA Technical Reports Server","kind":"ntrs_record","url":"https://ntrs.nasa.gov/citations/20250001364"},"s_msg_ices":{"title":"Results from on-board CSA-CP and CDM Sensor Readings during BASS-II (ICES-2015-196)","publisher":"NASA Technical Reports Server","kind":"ntrs_record","url":"https://ntrs.nasa.gov/citations/20150019858"},"s_psi":{"title":"NASA Physical Sciences Informatics (PSI) on AWS Open Data","publisher":"Registry of Open Data on AWS","kind":"data_registry","url":"https://registry.opendata.aws/nasa-psi/"}},"cards":[{"id":"saffire-i","name":"Saffire-I","full_name":"Spacecraft Fire Experiment I","kind":"experiment","facility":"Cygnus","aliases":["Saffire-1","Spacecraft Fire Experiment"],"tags":["large-scale","solid fuel","spacecraft fire","cotton-fiberglass"],"summary":"First of the Saffire fire experiments: a large cotton-fiberglass sample was burned in an uncrewed Cygnus cargo spacecraft in 2016.","years":[2016,2016],"years_note":"Sample ignited 14 June 2016 (s_saffire_i).","facts":[{"field":"purpose","text":"First part of a three-part experiment, flown on three Cygnus flights, on large-scale flame spread and material flammability limits.","source":"s_saffire_i"},{"field":"where","text":"Uncrewed Cygnus cargo spacecraft; enclosure about 0.5 m wide, 1 m deep and 1.3 m long with a flow duct and an avionics bay.","source":"s_saffire_i"},{"field":"dates","text":"Cygnus launched on an Atlas V on 22 March 2016; the sample was ignited by a hot wire on 14 June 2016, commanded from Dulles, Virginia.","source":"s_saffire_i"},{"field":"materials","text":"Cotton-fiberglass blend sample, 0.4 m wide and 1 m long.","source":"s_saffire_i"},{"field":"measurements","text":"High-resolution imagery and data on flame behavior and smoke patterns, plus telemetry confirming the burn.","source":"s_saffire_i"},{"field":"findings","text":"Preliminary data indicated the sample burned for about 8 minutes.","source":"s_saffire_i"},{"field":"data","text":"More than 25 gigabits returned, including 40,989 images and data files; Cygnus kept orbiting and transmitting for six days after ignition.","source":"s_saffire_i"},{"field":"context","text":"Before this experiment, the largest fire experiment flown in space was about the size of an index card.","source":"s_saffire_i"}],"limits":["The page reports preliminary data only.","It does not say which Cygnus flight each Saffire part used."]},{"id":"saffire-ii-iii","name":"Saffire-II and Saffire-III","full_name":"Spacecraft Fire Experiments II and III","kind":"experiment","facility":"Cygnus","aliases":["Saffire-II","Saffire-III","Saffire 2","Saffire 3"],"tags":["large-scale","thin fuel","flammability limits","spacecraft fire"],"summary":"The second and third Saffire flights; the sources read give only their years and the general topic.","years":[2016,2017],"years_note":"The source says Saffire I to III flew in 2016 and 2017.","facts":[{"field":"dates","text":"Saffire I to III flew in 2016 and 2017.","source":"s_saffire_bg"},{"field":"purpose","text":"Saffire I to III examined fire growth on thin fuels and flammability limits.","source":"s_saffire_bg"},{"field":"context","text":"The Saffire idea was first conceived in 2003 for a different spacecraft and first funded in 2011.","source":"s_saffire_bg"}],"limits":["Materials, conditions and results of these two flights are not stated in the sources read."]},{"id":"saffire-iv-v","name":"Saffire-IV and Saffire-V","full_name":"Spacecraft Fire Experiments IV and V","kind":"experiment","facility":"Cygnus","aliases":["Saffire-IV","Saffire-V","Saffire 4","Saffire 5","Saffire IV and V"],"tags":["large-scale","solid fuel","PMMA","cotton","spacecraft fire","oxygen calorimetry"],"summary":"Large-sample fires in Cygnus after it left the space station, studying flame spread and growth and the effect of the fire on the whole vehicle.","years":null,"years_note":"Flight dates are not stated in the sources read.","facts":[{"field":"purpose","text":"Study how flames spread and grow over large solid fuel samples and how the fire affects a pressurized spacecraft; developed by NASA's Advanced Exploration Systems Division.","source":"s_saffire45"},{"field":"where","text":"Inside the Cygnus spacecraft in orbit after it departed the International Space Station.","source":"s_saffire45"},{"field":"materials","text":"PMMA, cotton fabric and a cotton/fiberglass blend; all samples 40 cm wide, 18 cm long for PMMA and up to 50 cm for the fabrics.","source":"s_saffire45"},{"field":"materials","text":"Saffire-IV burned a cotton and fiberglass composite fabric.","source":"s_studying"},{"field":"measurements","text":"Video, flame spread rate, flame temperature, radiant heat output, energy release by oxygen calorimetry, CO2 and temperature at six locations, plus CO, O2, HF and HCl gas levels and aerosols.","source":"s_saffire45"},{"field":"findings","text":"The fires measurably changed vehicle pressure, temperature and CO2 concentration, yet despite heat release rates up to 10 kW the average vehicle conditions did not reach unacceptable levels (preliminary).","source":"s_saffire45"},{"field":"findings","text":"Results from the Saffire series help estimate heat release rates and show that lower pressure slows flame spread.","source":"s_studying"},{"field":"context","text":"The same flights also tested a post-fire cleanup system, vehicle volume measurements and the transport of acid gases.","source":"s_saffire45"},{"field":"people","text":"Authors are mainly from NASA Glenn Research Center, with co-authors from USRA, Johnson Space Center and several international institutions.","source":"s_saffire45"}],"limits":["The abstract does not say which flight the 10 kW figure belongs to.","Results are preliminary (a 2021 conference paper)."]},{"id":"saffire-vi","name":"Saffire-VI","full_name":"Spacecraft Fire Experiment VI","kind":"experiment","facility":"Cygnus","aliases":["Saffire 6","Saffire VI","final Saffire"],"tags":["large-scale","solid fuel","PMMA","Nomex","cotton","spacecraft fire","higher oxygen","lower pressure"],"summary":"The final Saffire flight: 19 runs in a Cygnus flow unit, at higher oxygen and lower pressure than earlier flights to mimic a crewed spacecraft.","years":[2023,2024],"years_note":"Launched to the ISS in August 2023; ended 9 January when Cygnus re-entered (NASA's page gives the day without the year; the article is from early 2024).","facts":[{"field":"purpose","text":"Final and sixth experiment of the Spacecraft Fire Safety Demonstration Project, run at higher oxygen concentration and lower pressure than earlier tests to simulate crewed spacecraft conditions.","source":"s_saffire_final"},{"field":"where","text":"A flow unit (described as a wind tunnel) inside an uninhabited Northrop Grumman Cygnus that had already left the space station.","source":"s_saffire_final"},{"field":"dates","text":"Launched to the ISS in August 2023 and ended on 9 January when Cygnus burned up in planned re-entry; the Saffire project began in 2016.","source":"s_saffire_final"},{"field":"materials","text":"Plexiglass (PMMA), cotton, Nomex and SIBAL (cotton-fiberglass) fabrics, ignited by an electrically heated wire.","source":"s_saffire_final"},{"field":"materials","text":"In the one test described in the abstract, samples were all 41 cm wide: a thin cotton/fiberglass sheet 50 cm long, 1 cm thick PMMA burning on two sides, 0.5 cm thick PMMA burning on one side, and Nomex fabric.","source":"s_saffire6"},{"field":"conditions","text":"There were 19 experiment runs in which the team and Northrop Grumman adjusted the air conditions.","source":"s_saffire_final"},{"field":"measurements","text":"Heat release and combustion product data, which can be used as model inputs to predict fire outcomes in a vehicle.","source":"s_saffire_final"},{"field":"measurements","text":"Flame heat release, overall temperature rise and changes in CO2 and CO concentration.","source":"s_saffire6"},{"field":"findings","text":"For the one test reported, temperature and pressure rises were less significant than the increases in CO2 and CO (preliminary).","source":"s_saffire6"},{"field":"people","text":"Principal investigator Dr. David Urban and project manager Dr. Gary Ruff, both at NASA Glenn Research Center.","source":"s_saffire_final"}],"limits":["The abstract reports one test only.","The abstract says these tests spanned 1.5 to 3.2 kW in free air volumes of 17 to 19 cubic meters, but it is not clear whether that covers the whole series or this flight.","The sources read do not give the oxygen percentage or pressure."]},{"id":"flex","name":"FLEX","full_name":"Flame Extinguishment Experiment","kind":"experiment","facility":"CIR","aliases":["MDCA-FLEX","Flame Extinguishment Experiment","droplet combustion"],"tags":["droplet","liquid fuel","suppression","cool flames","heptane","methanol"],"summary":"Droplet-burning experiments on the ISS that tested how well fire suppressants work and led to the discovery of cool flames.","years":[2009,2011],"years_note":"March 2009 to December 2011 (s_flex_tp).","facts":[{"field":"purpose","text":"Analyze how effective fire suppressants are in microgravity and quantify the effect of different possible crew atmospheres on suppression.","source":"s_flex_will"},{"field":"where","text":"Multi-User Droplet Combustion Apparatus (MDCA) inside the chamber of the Combustion Integrated Rack in the Destiny module of the ISS.","source":"s_flex_tp"},{"field":"dates","text":"March 2009 to December 2011.","source":"s_flex_tp"},{"field":"materials","text":"Small drops of heptane or methanol burned for about 20 seconds inside a spherically symmetric flame.","source":"s_ucsd"},{"field":"findings","text":"Led to the discovery of a type of cool flame: after the visible flame went out the fuel kept reacting, giving carbon monoxide and formaldehyde, and the effect lasted longer in microgravity than on Earth.","source":"s_studying"},{"field":"findings","text":"As the ambient oxygen fraction was lowered, the droplet diameter at diffusive extinction grew and the diameter at radiative extinction shrank, which established a new burning regime.","source":"s_flex_paper"},{"field":"people","text":"Principal investigator for MDCA-FLEX: Forman A. Williams, University of California San Diego.","source":"s_flex_will"},{"field":"data","text":"The NASA technical publication reports the first 284 tests and presents the results without interpreting them.","source":"s_flex_tp"}],"limits":["NASA's cool-flame discovery story dates the discovery to 2012, after the 2009 to 2011 run period, because it came from analysing the data."]},{"id":"flex-2","name":"FLEX-2","full_name":"Flame Extinguishment Experiment-2","kind":"experiment","facility":"CIR","aliases":["FLEX 2","FLEX2"],"tags":["droplet","liquid fuel","soot","fuel mixtures","evaporation"],"summary":"Follow-up droplet experiments: burning rates, soot formation and how liquid fuel mixtures evaporate before burning.","years":null,"years_note":"No dates stated in the sources read.","facts":[{"field":"purpose","text":"Study how quickly fuel droplets burn, the conditions for soot formation, and how mixtures of liquid fuels evaporate before burning.","source":"s_studying"},{"field":"purpose","text":"Aims to recreate conditions closer to what happens in a combustion engine; findings could support cleaner fuels.","source":"s_ucsd"},{"field":"where","text":"Listed among the Combustion Integrated Rack experiments, with FLEX-2J and FLEX-ICE-GA.","source":"s_gipoc"},{"field":"people","text":"Forman A. Williams (UC San Diego) was working on FLEX-2 when the university story was written.","source":"s_ucsd"}],"limits":["No dates, conditions or results are stated in the sources read."]},{"id":"acme","name":"ACME","full_name":"Advanced Combustion via Microgravity Experiments","kind":"experiment_series","facility":"CIR","aliases":["Advanced Combustion via Microgravity Experiments","ACME project"],"tags":["gaseous fuel","non-premixed","laminar flames","soot","fuel efficiency","pollutants"],"summary":"A set of independent studies of laminar, non-premixed flames of gaseous fuels, run on one modular hardware set in the Combustion Integrated Rack.","years":[2017,2022],"years_note":"November 2017 to February 2022 (s_acme_end).","facts":[{"field":"purpose","text":"Primary goal: better fuel efficiency and less pollution in practical combustion on Earth. Secondary goal: spacecraft fire prevention through research on materials flammability.","source":"s_acme_inv"},{"field":"where","text":"Combustion Integrated Rack on the ISS, using a single modular set of hardware; a precursor, SLICE, ran in the Microgravity Science Glovebox in early 2012.","source":"s_acme_fact"},{"field":"dates","text":"ISS testing ran from November 2017 to February 2022.","source":"s_acme_end"},{"field":"materials","text":"Laminar, non-premixed flames of gaseous fuels; three of the studies used porous spherical burners to give nominally one-dimensional flames.","source":"s_acme_end"},{"field":"context","text":"NASA pages disagree on the count: the mission page says five independent experiments, later NASA sources say six (the sixth is the Cool Flames Investigation with Gases).","source":"s_acme_end"}],"limits":["The mission page reports no experimental results; see the sub-experiment cards."]},{"id":"acme-bre","name":"ACME BRE","full_name":"Burning Rate Emulator","kind":"experiment","facility":"CIR","aliases":["BRE","Burning Rate Emulator"],"tags":["materials flammability","spacecraft fire prevention","gaseous fuel","partial gravity"],"summary":"ACME's spacecraft-safety experiment: it used gaseous fuels to emulate how solid and liquid materials burn.","years":null,"years_note":"No separate dates stated.","facts":[{"field":"purpose","text":"Study materials flammability, including extinction and the conditions for sustained burning, and test whether existing flammability test methods apply in low and partial gravity.","source":"s_acme"},{"field":"materials","text":"Burned gaseous fuels to simulate the flammability of solid and liquid materials.","source":"s_studying"},{"field":"measurements","text":"NASA cites an analysis of 59 burn tests covering heat flow, flame size and fuel mixture flow.","source":"s_studying"}],"limits":["The 59-test analysis is cited; its conclusions are not stated in the sources read."]},{"id":"acme-cld-flame","name":"ACME CLD Flame","full_name":"Coflow Laminar Diffusion Flame","kind":"experiment","facility":"CIR","aliases":["CLD Flame","Coflow Laminar Diffusion Flame"],"tags":["gaseous fuel","soot","chemical kinetics","modeling"],"summary":"ACME study aimed at widening the range of flame conditions that models can predict accurately.","years":null,"years_note":"No separate dates stated.","facts":[{"field":"purpose","text":"Widen the range of flame conditions that can be predicted accurately by developing and verifying chemical kinetic and soot formation submodels.","source":"s_acme"}],"limits":["No fuels, conditions or results are stated in the sources read."]},{"id":"acme-e-field","name":"ACME E-FIELD Flames","full_name":"Electric-Field Effects on Laminar Diffusion Flames","kind":"experiment","facility":"CIR","aliases":["E-FIELD","E-FIELD Flames","electric field flames"],"tags":["electric field","ions","non-premixed","flame control"],"summary":"ACME study of how flames make ions and whether those ions let an electric field control a non-premixed flame.","years":null,"years_note":"No separate dates stated.","facts":[{"field":"purpose","text":"Study how flames produce ions and whether those ions can be used to control non-premixed flames.","source":"s_acme"}],"limits":["No fuels, conditions or results are stated in the sources read."]},{"id":"acme-flame-design","name":"ACME Flame Design","full_name":"Flame Design","kind":"experiment","facility":"CIR","aliases":["Flame Design"],"tags":["soot","soot-free flames","oxygen-enriched combustion","non-premixed"],"summary":"ACME study of how soot starts and can be controlled, to design soot-free flames for oxygen-enriched burning.","years":null,"years_note":"No separate dates stated.","facts":[{"field":"purpose","text":"Study soot inception and control in order to optimize oxygen-enriched combustion and design robust, soot-free non-premixed flames.","source":"s_acme"},{"field":"measurements","text":"NASA describes the work as studying how much soot forms under different flame conditions.","source":"s_studying"}],"limits":["No fuels or quantitative results are stated in the sources read."]},{"id":"acme-s-flame","name":"ACME s-Flame","full_name":"Structure and Response of Spherical Flames","kind":"experiment","facility":"CIR","aliases":["s-Flame","sFlame","spherical flames"],"tags":["spherical flames","soot-free","sooty","extinction","flame dynamics"],"summary":"ACME study of the structure and behavior, including extinction, of spherical soot-free and sooty flames.","years":null,"years_note":"No separate dates stated.","facts":[{"field":"purpose","text":"Study the structure and dynamics, including extinction, of soot-free and sooty flames.","source":"s_acme"}],"limits":["No fuels, conditions or results are stated in the sources read."]},{"id":"cfi-g","name":"CFI-G","full_name":"Cool Flames Investigation with Gases","kind":"experiment","facility":"CIR","aliases":["Cool Flames Investigation","CFI","CFI-G"],"tags":["cool flames","gaseous fuel","non-premixed","engines"],"summary":"ISS tests in June 2021 that produced the first spherical non-premixed cool flames of gaseous fuels.","years":[2021,2021],"years_note":"Tests in June 2021 (s_cfig).","facts":[{"field":"dates","text":"Tests were run on the ISS in June 2021; the investigation was sponsored by the ISS U.S. National Laboratory.","source":"s_cfig"},{"field":"findings","text":"First time spherical non-premixed cool flames were observed burning gaseous fuels; they formed without heated reactants, pulsed plasma or ozone, which ground tests need.","source":"s_acme_news"},{"field":"findings","text":"Cool flames give off little heat or light, so they were too faint to see live; the team found three of them in thermal radiation and burner temperature data after the hot flame went out.","source":"s_cfig"},{"field":"purpose","text":"Results could lead to cleaner, more efficient internal combustion engines, because engine technology is trending toward lower temperatures.","source":"s_cfig"}],"limits":["Fuels and test conditions are not stated in the sources read."]},{"id":"sofie","name":"SoFIE","full_name":"Solid Fuel Ignition and Extinction","kind":"experiment_series","facility":"CIR","aliases":["Solid Fuel Ignition and Extinction","SoFIE project"],"tags":["solid fuel","PMMA","ignition","extinction","flammability","spacesuit"],"summary":"A Combustion Integrated Rack insert holding several solid-fuel studies of ignition, flame growth and extinction.","years":null,"years_note":"The project paper gives no calendar dates.","facts":[{"field":"purpose","text":"Study ignition and flammability of solid spacecraft materials in practical shapes and realistic atmospheres, improve spacesuit and cabin material choices, validate 1-g flammability test protocols for low gravity, and study suppression by dilution, reduced flow and venting.","source":"s_sofie"},{"field":"where","text":"Combustion Integrated Rack with the SoFIE insert, internal fans, an igniter wire, cameras, ceramic radiant heaters up to 800 W and a gas chromatograph.","source":"s_sofie"},{"field":"materials","text":"PMMA (acrylic) as cylinders, rods, thick slabs, thin sheets and spheres, plus engineering material sheets in SMuRF.","source":"s_sofie"},{"field":"people","text":"Sub-experiments: MIST (Carlos Fernandez-Pello, UC Berkeley), SMuRF (Sandra Olson, NASA Glenn), NCA (Fletcher Miller, SDSU), RTDFS (Subrata Bhattacharjee, SDSU) and GEL (James T'ien, Case Western Reserve); Paul Ferkul presented the project.","source":"s_sofie"},{"field":"findings","text":"In the thin-sheet study, flow speeds below 2 cm/s led to radiative quenching and a flame neared blow-off as flow passed 40 cm/s (0.1 mm PMMA).","source":"s_sofie"},{"field":"context","text":"A 2024 NASA page lists NCA and SMuRF as experiments planned for the future.","source":"s_why"}],"limits":["The project paper is a plan-stage presentation; sample counts and sizes are not copied here because they were not double-checked."]},{"id":"sofie-gel","name":"SoFIE-GEL","full_name":"SoFIE Growth and Extinction Limit","kind":"experiment","facility":"CIR","aliases":["GEL","Growth and Extinction Limit"],"tags":["solid fuel","PMMA","spheres","flame growth","extinction","fuel temperature"],"summary":"First SoFIE study to fly: flame growth and extinction on solid PMMA spheres, including the effect of heating the fuel.","years":null,"years_note":"NASA gives the first test as 13 January but no year in the page read.","facts":[{"field":"purpose","text":"Analyze flame growth and extinction over PMMA spheres, including the effect of internal heating, and how fuel temperature affects material flammability.","source":"s_sofie"},{"field":"dates","text":"Its first Combustion Integrated Rack test was on 13 January; the page does not give the year.","source":"s_why"},{"field":"materials","text":"Solid spherical samples; it is the first experiment in the SoFIE series.","source":"s_studying"},{"field":"findings","text":"Results agree with model predictions.","source":"s_studying"},{"field":"findings","text":"An image sequence shows a flame that starts yellow and sooty, turns bluer and shrinks, and goes out as ambient pressure drops.","source":"s_why"},{"field":"people","text":"Principal investigator James T'ien, Case Western Reserve University.","source":"s_sofie"}],"limits":["No numeric results are stated in the sources read."]},{"id":"sofie-mist","name":"SoFIE-MIST","full_name":"Material Ignition and Suppression Test","kind":"experiment","facility":"CIR","aliases":["MIST","Material Ignition and Suppression Test"],"tags":["solid fuel","PMMA","ignition","suppression","radiant heat","flow"],"summary":"SoFIE study that maps when PMMA cylinders ignite and go out as flow, oxygen and radiant heat change.","years":null,"years_note":"No dates stated in the sources read.","facts":[{"field":"purpose","text":"Map ignition and extinction of PMMA cylinders against flow, oxygen level and radiant flux.","source":"s_sofie"},{"field":"purpose","text":"Together with GEL it helps study early flame growth and fire spread.","source":"s_why"},{"field":"people","text":"Principal investigator Carlos Fernandez-Pello, UC Berkeley.","source":"s_sofie"}],"limits":["No results are stated in the sources read."]},{"id":"bass","name":"BASS","full_name":"Burning and Suppression of Solids","kind":"experiment","facility":"MSG","aliases":["Burning and Suppression of Solids","BASS-I"],"tags":["solid fuel","suppression","nitrogen","flow duct","glovebox"],"summary":"The first BASS runs in the Microgravity Science Glovebox (2012): an early look at burning shapes and at nitrogen as a suppressant.","years":[2012,2012],"years_note":"Ran on the station in 2012 (s_bass_news).","facts":[{"field":"purpose","text":"Gave an initial look at burning materials of different shapes and was used to assess how well nitrogen suppresses microgravity fires.","source":"s_bass_news"},{"field":"where","text":"A small flow duct in the Microgravity Science Glovebox on the ISS; one paper gives its height as 7.8 cm.","source":"s_li_ices"},{"field":"conditions","text":"Fuel samples sat in a small wind tunnel that could impose airflow up to 40 cm/s.","source":"s_bass1"},{"field":"dates","text":"Ran on the space station in 2012.","source":"s_bass_news"}],"limits":["Results are not stated in the sources read for this card; see BASS-II."]},{"id":"bass-ii","name":"BASS-II","full_name":"Burning and Suppression of Solids-II","kind":"experiment","facility":"MSG","aliases":["BASS II","BASS-2","Burning and Suppression of Solids-II"],"tags":["solid fuel","PMMA","oxygen","flame spread","extinction limits","nitrogen dilution","glovebox"],"summary":"Five investigations in the Microgravity Science Glovebox on how oxygen, airflow and fuel shape change flame growth, spread and extinction.","years":null,"years_note":"Scheduled to run through August 2014; start date not stated in the sources read.","facts":[{"field":"purpose","text":"Study ignition, flame growth, flame spread and extinction limits for solids in low-speed flows, help bridge the 1-g NASA-STD-6001 Test 1 method and real microgravity burning, and give SoFIE investigators early data.","source":"s_bass_obj"},{"field":"where","text":"Wind tunnel in the Microgravity Science Glovebox in the Destiny lab of the ISS; five investigations overseen by five research teams.","source":"s_bass_news"},{"field":"dates","text":"Launched on the Orbital 1 cargo mission and scheduled to operate through August 2014.","source":"s_bass_news"},{"field":"materials","text":"Fabric sheets and plastic slabs, cylinders and spheres; the thickest samples flown to date, according to principal investigator Sandra Olson.","source":"s_bass_news"},{"field":"conditions","text":"Main variables were oxygen concentration, ventilation flow velocity, and fuel type, thickness and shape; it was the first ISS use of diluting the glovebox volume with nitrogen.","source":"s_bass_ntrs"},{"field":"findings","text":"For black cast PMMA rods (6.4, 9.5 and 12.7 mm across), flame spread in microgravity was sustained at about 17 percent oxygen, while on Earth flames could not exist at 18 percent or less.","source":"s_sci_rep"},{"field":"findings","text":"Below 19 percent oxygen flames spread faster in microgravity; at 21 percent they spread faster on Earth. The authors conclude the limiting oxygen concentration is lower in microgravity, which implies higher fire risk and harder suppression in spacecraft.","source":"s_sci_rep"},{"field":"people","text":"Principal investigator Sandra Olson, NASA Glenn Research Center.","source":"s_bass_news"}],"limits":["The oxygen result comes from one journal paper on PMMA rods, not from all five investigations."]},{"id":"confined-combustion","name":"Confined Combustion","full_name":"Confined Combustion (ISS National Lab sponsored)","kind":"experiment","facility":"CIR","aliases":["confined flame spread","confinement"],"tags":["confinement","flame spread","solid fuel","fire safety codes"],"summary":"ISS study of how the shape and size of a confined space changes how fire spreads over solid fuel.","years":null,"years_note":"Cited papers are from 2021; flight dates not stated.","facts":[{"field":"purpose","text":"Examine flame spread in confined spaces of different shapes, informing structure design and fire safety codes.","source":"s_why"},{"field":"findings","text":"Confinement can raise or lower the flammability of solid fuels depending on conditions.","source":"s_studying"},{"field":"where","text":"Solid fuel combustion experiments aboard the ISS examined confinement effects on concurrent, purely forced-flow flame spread.","source":"s_li_ices"}],"limits":["Materials and numbers are not stated in the NASA articles read."]},{"id":"flare","name":"FLARE","full_name":"FLARE (JAXA-sponsored flammability experiment)","kind":"experiment","facility":"other","aliases":["JAXA FLARE"],"tags":["flammability","JAXA","materials"],"summary":"A JAXA-sponsored experiment on material flammability in microgravity; the NASA page read gives almost no detail.","years":null,"years_note":"No dates stated.","facts":[{"field":"purpose","text":"Tests the flammability of materials in microgravity; it is sponsored by JAXA.","source":"s_studying"}],"limits":["No years, fuels or findings are stated in the source read."]},{"id":"fm2","name":"FM2","full_name":"Flammability of Materials on the Moon","kind":"planned","facility":"Lunar surface","aliases":["Flammability of Materials on the Moon","lunar flammability"],"tags":["Moon","lunar","partial gravity","flammability","planned"],"summary":"A planned study that would be the first flammability test on another world.","years":null,"years_note":"Planned, as of the October 2024 page.","facts":[{"field":"purpose","text":"Planned as the first flammability test on another world, run on the lunar surface to compare flame size, strength, intensity and spread with Earth gravity.","source":"s_why"}],"limits":["Status is as of October 2024; check NASA for its current state."]},{"id":"cir","name":"Combustion Integrated Rack","full_name":"Combustion Integrated Rack (CIR)","kind":"facility","facility":"CIR","aliases":["CIR","Combustion Integrated Rack","Fluids and Combustion Facility"],"tags":["facility","ISS","Destiny","chamber inserts"],"summary":"The ISS rack in which most NASA flame experiments ran, operated remotely from NASA Glenn.","years":null,"years_note":"Facility, not an experiment; ISS combustion studies began in 2009.","facts":[{"field":"where","text":"Located in the US Laboratory module Destiny; developed and operated by NASA Glenn Research Center.","source":"s_studying"},{"field":"purpose","text":"Main ISS facility for flame studies; it safely contains small-scale flames and needs little crew interaction.","source":"s_why"},{"field":"dates","text":"ISS combustion studies, mostly in the CIR, have run since 2009.","source":"s_cir"},{"field":"context","text":"Crew members set up the experiments and the tests are commanded remotely from NASA Glenn. The first five studies burned liquid droplets and the six after them burned gaseous fuels.","source":"s_cir"},{"field":"context","text":"Different chamber inserts allow different studies, including the Multi-user Droplet Combustion Apparatus (FLEX), the ACME insert and the SoFIE insert.","source":"s_studying"}],"limits":[]},{"id":"msg","name":"Microgravity Science Glovebox","full_name":"Microgravity Science Glovebox (MSG)","kind":"facility","facility":"MSG","aliases":["MSG","Microgravity Science Glovebox","glovebox"],"tags":["facility","ISS","Destiny","glovebox","containment"],"summary":"The ISS glovebox that hosted BASS, BASS-II and the ACME precursor SLICE.","years":null,"years_note":"Facility, not an experiment.","facts":[{"field":"where","text":"In the Destiny lab of the ISS; supplies power, imaging and a level of containment for experiments such as BASS-II.","source":"s_bass_obj"},{"field":"conditions","text":"The working volume is 0.25 cubic meters.","source":"s_msg_ices"},{"field":"context","text":"SLICE, a precursor of ACME, ran in the glovebox in early 2012.","source":"s_acme_fact"}],"limits":[]},{"id":"psi","name":"NASA PSI data on AWS","full_name":"NASA Physical Sciences Informatics (PSI) on AWS Open Data","kind":"data_source","facility":"other","aliases":["PSI","Physical Sciences Informatics","nasa-psi","open data"],"tags":["data","download","S3","open data","reduced gravity"],"summary":"Open bucket of reduced-gravity physical science data; the registry page names two datasets, neither of which is combustion.","years":null,"years_note":"Not an experiment.","facts":[{"field":"data","text":"Physical science data from experiments in reduced gravity (ISS, Space Shuttle flights, free-flyers) plus some ground studies; the registry page specifically names the Directional Solidification Insert and OASIS datasets.","source":"s_psi"},{"field":"data","text":"Public S3 bucket nasa-psi in region us-west-2; no AWS account is needed (list it with the AWS CLI using --no-sign-request).","source":"s_psi"},{"field":"data","text":"License: no restrictions on use; new data is added as soon as it is available.","source":"s_psi"}],"limits":["The registry page does not name any combustion dataset. This prototype does not read the bucket."]}]};
+var CFG = {"bm25":{"k1":1.5,"b":0.75},"field_weights":{"name":3,"aliases":3,"tags":2,"facility":2,"summary":1,"facts":1},"abstain":{"min_matched_ratio":0.5},"name_boost":4.0,"name_patterns":["saffire","bass","flex","sofie","acme"],"stopwords":["a","an","the","of","in","on","at","to","for","from","by","with","and","or","is","are","was","were","be","been","do","does","did","how","what","which","who","whom","where","when","why","can","could","should","would","will","i","we","you","it","its","this","that","these","those","there","their","me","my","our","about","use","used","using","any","some","tell","give","show","much","many","happen","happened"],"synonyms":{"o2":["oxygen"],"acrylic":["pmma"],"plexiglass":["pmma"],"moon":["lunar"],"lunar":["moon"]},"intents":{"dates":["when","year","date","dates","flown","launched","ran"],"materials":["material","materials","fuel","fuels","sample","samples","burn","burned","burning","burnt"],"conditions":["pressure","atmosphere","condition","conditions","concentration","level"],"measurements":["measure","measured","measurement","measurements","sensor","sensors"],"findings":["find","found","finding","findings","result","results","learn","learned","discover","discovered","show","showed","affect","affects","effect","effects"],"people":["who","investigator","led","lead","principal","pi"],"where":["where","facility","located","location"],"purpose":["why","goal","purpose","aim","objective"],"data":["download","dataset","datasets"]}};
+</script>
+<script>
+(function () {
+  var idx = new OrbitEngine.Index(DATA.cards, CFG);
+  var byId = {}; DATA.cards.forEach(function (c) { byId[c.id] = c; });
+  var COLORS = { "CIR": "var(--s1)", "MSG": "var(--s2)", "Cygnus": "var(--s3)", "other": "var(--neutral)", "Lunar surface": "var(--neutral)" };
+  var FACILITY_LABEL = { "CIR": "Combustion Integrated Rack", "MSG": "Microgravity Science Glovebox", "Cygnus": "Cygnus spacecraft", "other": "Other", "Lunar surface": "Other" };
+  var FACETS = ["All", "CIR", "MSG", "Cygnus", "Other"];
+  var FIELD_ORDER = ["purpose", "where", "dates", "materials", "conditions", "measurements", "findings", "people", "data"];
+  var EXAMPLES = ["Which experiment found cool flames?", "Who led Saffire VI?", "What did FLARE find?", "What caused the Mir space station fire in 1997?"];
+  var state = { facet: "All", q: "", picked: [] };
+  var $ = function (id) { return document.getElementById(id); };
+  var tip = $("tip");
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function facetOf(c) { return (c.facility === "CIR" || c.facility === "MSG" || c.facility === "Cygnus") ? c.facility : "Other"; }
+  function color(c) { return COLORS[c.facility] || "var(--neutral)"; }
+  function srcLink(id) { var s = DATA.sources[id]; return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.title + " (" + s.publisher + ")") + '">' + esc(id.replace(/^s_/, "")) + "</a>"; }
+  function factHtml(f) { return '<p class="fact"><b>' + esc(f.field) + "</b>" + esc(f.text) + " [" + srcLink(f.source) + "]</p>"; }
+
+  function cardHtml(c, note) {
+    var stated = c.facts.map(function (f) { return f.field; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+    var facts = c.facts.map(factHtml).join("");
+    var limits = (c.limits || []).map(function (l) { return '<p class="fact limit">' + esc(l) + "</p>"; }).join("");
+    var picked = state.picked.indexOf(c.id) !== -1 ? " checked" : "";
+    return '<article class="card"><header><div><h3>' + esc(c.name) + '</h3><div class="meta">' + esc(c.full_name) + "</div></div>" +
+      '<label class="meta"><input type="checkbox" data-pick="' + esc(c.id) + '"' + picked + "> compare</label></header>" +
+      '<p class="meta"><span class="sw" style="background:' + color(c) + '"></span>' + esc(FACILITY_LABEL[c.facility] || c.facility) + " &middot; " + esc(c.kind.replace("_", " ")) + (note ? " &middot; " + esc(note) : "") + "</p>" +
+      "<p>" + esc(c.summary) + "</p>" +
+      '<p class="meta">Sourced facts on: ' + stated.map(function (s) { return '<span class="tag">' + esc(s) + "</span>"; }).join("") + "</p>" +
+      "<details><summary>Facts and sources (" + c.facts.length + ")</summary>" + facts + limits + "</details></article>";
+  }
+
+  function render() {
+    var q = state.q.trim(), list, heading = "Cards", a = "";
+    if (q) {
+      var ans = OrbitEngine.ask(idx, q);
+      var icon = { answered: "\u2713 Answered from a card", field_missing: "! Not stated in the sources read", declined: "\u2715 Declined: no card covers this question" }[ans.status];
+      var body = "<p>" + esc(ans.message) + "</p>";
+      if (ans.facts.length) body += "<ul>" + ans.facts.map(function (f) { return "<li><b>" + esc(f.field) + ":</b> " + esc(f.text) + " [" + srcLink(f.source) + "]</li>"; }).join("") + "</ul>";
+      if (ans.card && ans.card.limits.length && ans.status !== "declined") body += ans.card.limits.map(function (l) { return '<p class="meta limit">' + esc(l) + "</p>"; }).join("");
+      a = '<div class="answer"><div class="status">' + icon + "</div>" + body + "</div>";
+      var hits = idx.search(q, 8).map(function (h) { return h.card; });
+      list = hits.filter(function (c) { return state.facet === "All" || facetOf(c) === state.facet; });
+      heading = ans.status === "declined" ? "Closest cards (ranking only, not an answer)" : "Matching cards";
+    } else {
+      list = DATA.cards.filter(function (c) { return state.facet === "All" || facetOf(c) === state.facet; });
+      heading = "All cards (" + list.length + ")";
+    }
+    $("answer").innerHTML = a;
+    $("resh").textContent = heading;
+    $("results").innerHTML = list.length ? list.map(function (c) { return cardHtml(c); }).join("") : '<p class="empty">No cards in this facility match.</p>';
+    renderCompare();
+  }
+
+  function renderCompare() {
+    var ids = state.picked, box = $("cmp");
+    if (ids.length < 2) { box.hidden = true; return; }
+    box.hidden = false;
+    var cards = ids.map(function (i) { return byId[i]; });
+    var rows = FIELD_ORDER.map(function (f) {
+      var cells = cards.map(function (c) {
+        var fs = c.facts.filter(function (x) { return x.field === f; });
+        return fs.length ? "<td>" + fs.map(function (x) { return esc(x.text) + " [" + srcLink(x.source) + "]"; }).join("<br><br>") + "</td>" : '<td class="empty">not stated</td>';
+      });
+      return cards.some(function (c) { return c.facts.some(function (x) { return x.field === f; }); }) ? "<tr><th scope='row'>" + f + "</th>" + cells.join("") + "</tr>" : "";
+    }).join("");
+    $("cmptable").innerHTML = "<table><thead><tr><th></th>" + cards.map(function (c) { return "<th>" + esc(c.name) + "</th>"; }).join("") + "</tr></thead><tbody>" + rows + "</tbody></table>";
+  }
+
+  /* ---------- charts ---------- */
+  function showTip(ev, html) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = Math.min(ev.clientX + 12, window.innerWidth - 300) + "px"; tip.style.top = (ev.clientY + 12) + "px"; }
+  function hideTip() { tip.style.display = "none"; }
+  function hover(el, html) { el.addEventListener("mousemove", function (e) { showTip(e, html); }); el.addEventListener("mouseleave", hideTip); }
+
+  function timeline() {
+    var items = DATA.cards.filter(function (c) { return c.years && (c.kind === "experiment" || c.kind === "experiment_series"); })
+      .sort(function (a, b) { return a.years[0] - b.years[0] || a.years[1] - b.years[1]; });
+    var missing = DATA.cards.filter(function (c) { return !c.years && (c.kind === "experiment" || c.kind === "experiment_series" || c.kind === "planned"); }).length;
+    var W = 780, L = 190, R = 110, T = 28, row = 34, y0 = 2008, y1 = 2025, H = T + items.length * row + 24;
+    var x = function (yr) { return L + (yr - y0) / (y1 - y0) * (W - L - R); };
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Timeline of experiments with stated years">';
+    for (var yr = y0; yr <= y1; yr += 2) {
+      svg += '<line x1="' + x(yr) + '" x2="' + x(yr) + '" y1="' + (T - 6) + '" y2="' + (H - 20) + '" stroke="var(--grid)"/><text class="dim" x="' + x(yr) + '" y="' + (T - 12) + '" text-anchor="middle">' + yr + "</text>";
+    }
+    items.forEach(function (c, i) {
+      var y = T + i * row + 6, xs = x(c.years[0]), xe = x(c.years[1] + 1);
+      svg += '<text x="' + (L - 10) + '" y="' + (y + 12) + '" text-anchor="end">' + esc(c.name) + "</text>";
+      svg += '<rect data-tl="' + c.id + '" x="' + xs + '" y="' + y + '" width="' + Math.max(xe - xs, 8) + '" height="16" rx="4" fill="' + color(c) + '"><title>' + esc(c.name + ": " + c.years[0] + (c.years[1] !== c.years[0] ? " to " + c.years[1] : "")) + "</title></rect>";
+      svg += '<text class="dim" x="' + (Math.max(xe, xs + 8) + 6) + '" y="' + (y + 12) + '">' + c.years[0] + (c.years[1] !== c.years[0] ? "\u2013" + c.years[1] : "") + "</text>";
+    });
+    svg += "</svg>";
+    var legend = '<div class="legend">' + ["CIR", "MSG", "Cygnus"].map(function (f) { return '<span><span class="sw" style="background:' + COLORS[f] + '"></span>' + FACILITY_LABEL[f] + "</span>"; }).join("") + "</div>";
+    var table = '<table><thead><tr><th>Card</th><th>Facility</th><th>Years</th><th>Basis</th></tr></thead><tbody>' + items.map(function (c) { return "<tr><td>" + esc(c.name) + "</td><td>" + esc(c.facility) + "</td><td>" + c.years.join(" to ") + "</td><td>" + esc(c.years_note) + "</td></tr>"; }).join("") + "</tbody></table>";
+    $("timeline").innerHTML = legend + svg + '<p class="meta">' + missing + " other experiment cards have no stated dates in the sources read, so they are not drawn.</p>" +
+      '<details class="toggle"><summary>View as table</summary><div class="scroll">' + table + "</div></details>";
+    Array.prototype.forEach.call($("timeline").querySelectorAll("rect[data-tl]"), function (r) {
+      var c = byId[r.getAttribute("data-tl")];
+      hover(r, "<b>" + esc(c.name) + "</b><br>" + c.years.join(" to ") + "<br>" + esc(c.years_note));
+    });
+  }
+
+  function matrix() {
+    var cols = ["purpose", "where", "dates", "materials", "conditions", "measurements", "findings", "people"];
+    var rows = DATA.cards, L = 190, cw = 92, T = 70, rh = 22, W = L + cols.length * cw + 10, H = T + rows.length * rh + 12;
+    var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Which fields each card states">';
+    cols.forEach(function (f, j) {
+      var n = rows.filter(function (c) { return c.facts.some(function (x) { return x.field === f; }); }).length;
+      svg += '<text x="' + (L + j * cw + cw / 2) + '" y="30" text-anchor="middle">' + f + '</text><text class="dim" x="' + (L + j * cw + cw / 2) + '" y="48" text-anchor="middle">' + n + " of " + rows.length + "</text>";
+    });
+    rows.forEach(function (c, i) {
+      var y = T + i * rh;
+      svg += '<text x="' + (L - 10) + '" y="' + (y + 14) + '" text-anchor="end">' + esc(c.name) + "</text>";
+      cols.forEach(function (f, j) {
+        var k = c.facts.filter(function (x) { return x.field === f; }).length, cx = L + j * cw + cw / 2 - 8;
+        svg += k ? '<rect data-mx="' + c.id + "|" + f + "|" + k + '" x="' + cx + '" y="' + (y + 2) + '" width="16" height="16" rx="3" fill="var(--s1)"><title>' + esc(c.name + ", " + f + ": " + k + " sourced fact" + (k > 1 ? "s" : "")) + "</title></rect>"
+                   : '<rect data-mx="' + c.id + "|" + f + '|0" x="' + (cx + .5) + '" y="' + (y + 2.5) + '" width="15" height="15" rx="3" fill="none" stroke="var(--text2)" stroke-width="1"><title>' + esc(c.name + ", " + f + ": not stated in the sources read") + "</title></rect>";
+      });
+    });
+    svg += "</svg>";
+    var legend = '<div class="legend"><span><svg width="14" height="14" aria-hidden="true"><rect x="0" y="0" width="14" height="14" rx="3" fill="var(--s1)"/></svg> stated</span><span><svg width="14" height="14" aria-hidden="true"><rect x=".5" y=".5" width="13" height="13" rx="3" fill="none" stroke="var(--text2)"/></svg> not stated in the sources read</span></div>';
+    var table = "<table><thead><tr><th>Card</th>" + cols.map(function (f) { return "<th>" + f + "</th>"; }).join("") + "</tr></thead><tbody>" + rows.map(function (c) {
+      return "<tr><td>" + esc(c.name) + "</td>" + cols.map(function (f) { var k = c.facts.filter(function (x) { return x.field === f; }).length; return "<td>" + (k || "&ndash;") + "</td>"; }).join("") + "</tr>";
+    }).join("") + "</tbody></table>";
+    $("matrix").innerHTML = legend + svg + '<details class="toggle"><summary>View as table (number of sourced facts)</summary><div class="scroll">' + table + "</div></details>";
+    Array.prototype.forEach.call($("matrix").querySelectorAll("rect[data-mx]"), function (r) {
+      var p = r.getAttribute("data-mx").split("|"), c = byId[p[0]];
+      hover(r, "<b>" + esc(c.name) + "</b><br>" + p[1] + ": " + (+p[2] ? p[2] + " sourced fact" + (+p[2] > 1 ? "s" : "") : "not stated in the sources read"));
+    });
+  }
+
+  /* ---------- wiring ---------- */
+  $("examples").innerHTML = '<span class="meta">Try:</span>' + EXAMPLES.map(function (e) { return '<button class="chip" type="button" data-ex="' + esc(e) + '">' + esc(e) + "</button>"; }).join("");
+  $("facets").innerHTML = '<span class="meta">Facility:</span>' + FACETS.map(function (f) {
+    var sw = COLORS[f] ? '<span class="sw" style="background:' + COLORS[f] + '"></span>' : "";
+    return '<button class="chip" type="button" data-facet="' + f + '" aria-pressed="' + (f === state.facet) + '">' + sw + f + "</button>";
+  }).join("");
+  $("examples").addEventListener("click", function (e) { var b = e.target.closest("[data-ex]"); if (b) { $("q").value = b.getAttribute("data-ex"); state.q = $("q").value; render(); } });
+  $("facets").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-facet]"); if (!b) return;
+    state.facet = b.getAttribute("data-facet");
+    Array.prototype.forEach.call($("facets").querySelectorAll("[data-facet]"), function (x) { x.setAttribute("aria-pressed", x === b); });
+    render();
+  });
+  $("q").addEventListener("input", function () { state.q = this.value; render(); });
+  $("results").addEventListener("change", function (e) {
+    var id = e.target.getAttribute("data-pick"); if (!id) return;
+    var at = state.picked.indexOf(id);
+    if (e.target.checked && at === -1) { if (state.picked.length >= 3) { e.target.checked = false; return; } state.picked.push(id); }
+    if (!e.target.checked && at !== -1) state.picked.splice(at, 1);
+    renderCompare();
+  });
+  render(); timeline(); matrix();
+})();
+</script>
+</body>
+</html>
