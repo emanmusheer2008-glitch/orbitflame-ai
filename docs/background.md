@@ -1,8 +1,8 @@
 # Background notes: microgravity combustion
 
-This is our research log before the hackathon. **Every fact has a source link.** Reading and learning before the event is allowed; building the solution is not.
+Research notes for OrbitFlame AI. Every fact has a source link.
 
-## Key facts (checked September 2026)
+## Key facts
 
 | Topic | What the source says | Source |
 |---|---|---|
@@ -12,18 +12,11 @@ This is our research log before the hackathon. **Every fact has a source link.**
 | Extinguishing fires in space | FLEX was "designed to assess and quantify the effectiveness of inert-gas suppressants in microgravity and obtain the most conservative estimate of the limiting oxygen index for steady combustion." It ran on the ISS in the Multi-user Droplet Combustion Apparatus. | [NASA Glenn: FLEX](https://gipoc.grc.nasa.gov/wp/fcf-cir/flex/) |
 | Where the data lives | NASA's Physical Sciences Informatics (PSI) covers six fields including **Combustion Science** (spacecraft fire safety, droplets, gaseous flames, supercritical reacting fluids, solid fuels). "The PSI system is accessible and open to the public." | [NASA PSI Research Areas](https://www.nasa.gov/physical-sciences-informatics-psi/physical-sciences-informatics-research-areas/) · [PSI Data Repository](https://psi.nasa.gov/physci/repo/) |
 
-## What this means for our project (our interpretation)
+## What this means for the design (my interpretation)
 
-- Useful knowledge exists, but it is spread across experiments, reports and data files in different formats. That is the gap our challenge is about.
-- Any tool we build must **cite its sources**, because fire safety is a high-stakes topic and users need to verify answers.
-- Visual explanations (e.g. Earth vs microgravity flames) could help non-experts quickly understand why space fire is different.
-
-## Still to read
-
-- [ ] The official *Flame in Freefall* challenge description and its listed resources
-- [ ] Which PSI combustion datasets are downloadable, and in what formats
-- [ ] Saffire mission summaries (earlier missions I–IV)
-- [ ] Space Apps rules on data use and on what can be prepared in advance
+- Useful knowledge exists, but it is spread across experiments, reports and data files in different formats. That gap is what the challenge is about.
+- Any tool built on this data has to cite its sources. Fire safety is a high-stakes topic and users need to verify answers.
+- Visual explanations, such as Earth versus microgravity flames, can help non-experts see quickly why fire behaves differently in space.
 
 ## Reading log
 
