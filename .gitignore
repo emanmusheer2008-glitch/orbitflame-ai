@@ -1,18 +1,14 @@
-# Data and secrets
-data/*
-!data/.gitkeep
+# Secrets
 .env
 *.key
 
-# Python / Jupyter
+# Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
 .venv/
-.ipynb_checkpoints/
 
-# Node (if a web app is built)
-node_modules/
-
+# Editor and OS files
 .DS_Store
 Thumbs.db
 .vscode/
