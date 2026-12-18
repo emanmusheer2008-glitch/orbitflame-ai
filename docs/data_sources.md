@@ -1,15 +1,13 @@
 # Data sources
 
-Record every dataset, API or document the project uses. Check each licence **before** using it.
+Every dataset and document the design relies on, with its terms of use.
 
-| Source | What it contains | Link | Licence / terms | Used for |
+| Source | What it contains | Link | Terms | Used for |
 |---|---|---|---|---|
-| NASA Physical Sciences Informatics (PSI) | Microgravity experiment data incl. combustion science | https://psi.nasa.gov/physci/repo/ | To check on each dataset page before use | Candidate main data source |
-| NASA PSI on AWS Open Data | Same data, cloud-hosted | https://registry.opendata.aws/nasa-psi/ | To check on the registry page | Candidate alternative access |
+| NASA Physical Sciences Informatics (PSI) | Microgravity experiment data, including combustion science | https://psi.nasa.gov/physci/repo/ | Check each dataset page for terms before reuse | Main data source for the design |
+| NASA PSI on AWS Open Data | The same data, hosted in the cloud | https://registry.opendata.aws/nasa-psi/ | Check the registry page for terms | Alternative access route |
 | NASA web articles (Saffire, FLEX, candle flame) | Background explanations | see `background.md` | Credit NASA; check image-use guidelines before reusing images | Background and citations |
-| Official challenge resources | To be listed after reading the challenge page | – | – | – |
 
 Notes:
-- NASA data is generally free to use, but check each dataset's page for any restrictions and credit requirements.
-- Do not commit large files. Add a download script or link instead.
-- Never commit API keys. Put them in a `.env` file (already ignored by Git).
+- NASA data is generally free to use, but each dataset page may state its own restrictions and credit requirements.
+- Large data files are not stored in the repository. A download link or script is used instead.
