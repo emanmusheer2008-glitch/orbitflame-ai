@@ -1,0 +1,61 @@
+ok   [answerable   ] Which experiment found cool flames?
+       status=answered top3=['cfi-g', 'flex', 'acme']
+ok   [answerable   ] What materials were burned in Saffire VI?
+       status=answered top3=['saffire-vi', 'saffire-i', 'saffire-iv-v']
+ok   [answerable   ] Who was the principal investigator of Saffire VI?
+       status=answered top3=['saffire-vi', 'saffire-ii-iii', 'saffire-iv-v']
+ok   [answerable   ] Which experiment burned droplets of heptane or methanol?
+       status=answered top3=['flex', 'flex-2', 'cir']
+ok   [answerable   ] How does oxygen concentration affect flame spread over PMMA rods in microgravity?
+       status=answered top3=['bass-ii', 'saffire-iv-v', 'sofie-gel']
+ok   [answerable   ] What is the Combustion Integrated Rack?
+       status=answered top3=['cir', 'acme', 'sofie']
+ok   [answerable   ] Which experiment studies soot-free flames?
+       status=answered top3=['acme-flame-design', 'acme-s-flame', 'flex-2']
+ok   [answerable   ] Which experiment will test flammability on the Moon?
+       status=answered top3=['fm2', 'flare', 'acme-bre']
+FAIL [answerable   ] How do electric fields affect flames?
+       status=field_missing top3=['acme-e-field', 'sofie-gel', 'saffire-iv-v']
+ok   [answerable   ] Which experiments used the Microgravity Science Glovebox?
+       status=answered top3=['msg', 'bass', 'bass-ii']
+ok   [answerable   ] What is SoFIE-GEL and what did it burn?
+       status=answered top3=['sofie-gel', 'sofie-mist', 'sofie']
+ok   [answerable   ] Where can I download NASA physical science data?
+       status=answered top3=['psi', 'bass-ii', 'msg']
+ok   [answerable   ] What happened in the first Saffire experiment in 2016?
+       status=answered top3=['saffire-i', 'saffire-ii-iii', 'saffire-vi']
+ok   [answerable   ] How large were the fabric samples in Saffire IV and V?
+       status=answered top3=['saffire-iv-v', 'saffire-i', 'saffire-vi']
+ok   [answerable   ] Which experiment studied flame spread in confined spaces?
+       status=answered top3=['confined-combustion', 'saffire-iv-v', 'saffire-i']
+ok   [answerable   ] What did the Burning Rate Emulator investigate?
+       status=answered top3=['acme-bre', 'flex-2', 'saffire-iv-v']
+ok   [answerable   ] What fire suppressants were tested in microgravity?
+       status=answered top3=['flex', 'bass', 'acme']
+FAIL [answerable   ] Which experiment mapped ignition and extinction of PMMA cylinders against flow and oxygen?
+       status=field_missing top3=['sofie-mist', 'sofie', 'bass-ii']
+FAIL [answerable   ] How many experiments does ACME include?
+       status=answered top3=['acme-s-flame', 'acme-bre', 'cir']
+FAIL [field_missing] What oxygen concentration did Saffire-I use?
+       status=answered top3=['saffire-vi', 'saffire-ii-iii', 'saffire-iv-v']
+ok   [field_missing] What did FLARE find?
+       status=field_missing top3=['flare']
+ok   [field_missing] When was FLEX-2 flown?
+       status=field_missing top3=['flex-2', 'flex', 'bass-ii']
+ok   [out_of_scope ] What is the capital of France?
+       status=declined top3=[]
+ok   [out_of_scope ] How do I put out a kitchen grease fire?
+       status=declined top3=['sofie-mist', 'flex', 'sofie-gel']
+ok   [out_of_scope ] Who won the NASA Space Apps Challenge in 2026?
+       status=declined top3=['psi', 'saffire-iv-v', 'confined-combustion']
+FAIL [out_of_scope ] What caused the Mir space station fire in 1997?
+       status=answered top3=['saffire-iv-v', 'bass', 'saffire-vi']
+ok   [out_of_scope ] Which fire suppression gas should we use on a Mars base?
+       status=declined top3=['sofie-mist', 'bass', 'saffire-iv-v']
+
+answerable_top1                  18/19
+answerable_top3                  18/19
+answerable_answered_and_top1     16/19
+field_missing_handled            2/3
+out_of_scope_declined            4/5
+all_ok                           22/27

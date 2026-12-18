@@ -1,0 +1,20 @@
+{
+  "note": "Written after the search code was frozen at the end of run 2 and run once with no changes afterwards. Same author as the cards, so still not an independent test.",
+  "questions": [
+    {"q": "Tell me about the Saffire fire in 2016", "type": "answerable", "expect": ["saffire-i"]},
+    {"q": "Which experiment discovered cool-burning flames after the visible flame went out?", "type": "answerable", "expect": ["flex"]},
+    {"q": "Name the investigators of the SoFIE sub-experiments", "type": "answerable", "expect": ["sofie"]},
+    {"q": "What size were the PMMA samples in the final Saffire flight?", "type": "answerable", "expect": ["saffire-vi"]},
+    {"q": "Does the ISS glovebox have a known working volume?", "type": "answerable", "expect": ["msg"]},
+    {"q": "What did BASS-II find about flame spread at low oxygen?", "type": "answerable", "expect": ["bass-ii"]},
+    {"q": "Which experiment used spheres of acrylic?", "type": "answerable", "expect": ["sofie-gel"]},
+    {"q": "Is there an experiment planned on the lunar surface?", "type": "answerable", "expect": ["fm2"]},
+    {"q": "What happens to heptane droplets in space?", "type": "answerable", "expect": ["flex"]},
+    {"q": "Which study looked at how soot starts?", "type": "answerable", "expect": ["acme-flame-design"]},
+    {"q": "What data is available from the Physical Sciences Informatics bucket?", "type": "answerable", "expect": ["psi"]},
+    {"q": "What is the best fire extinguisher for an apartment?", "type": "out_of_scope"},
+    {"q": "Explain how a rocket engine works", "type": "out_of_scope"},
+    {"q": "Which fuel burns fastest in zero gravity?", "type": "out_of_scope"},
+    {"q": "How many people were on the ISS in 2020?", "type": "out_of_scope"}
+  ]
+}

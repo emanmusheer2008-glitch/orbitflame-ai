@@ -1,0 +1,198 @@
+{
+  "note": "Written by the same person who curated the cards, before the first run. This is a regression check, not an independent benchmark.",
+  "questions": [
+    {
+      "q": "Which experiment found cool flames?",
+      "type": "answerable",
+      "expect": [
+        "flex",
+        "cfi-g"
+      ]
+    },
+    {
+      "q": "What materials were burned in Saffire VI?",
+      "type": "answerable",
+      "expect": [
+        "saffire-vi"
+      ]
+    },
+    {
+      "q": "Who was the principal investigator of Saffire VI?",
+      "type": "answerable",
+      "expect": [
+        "saffire-vi"
+      ]
+    },
+    {
+      "q": "Which experiment burned droplets of heptane or methanol?",
+      "type": "answerable",
+      "expect": [
+        "flex"
+      ]
+    },
+    {
+      "q": "How does oxygen concentration affect flame spread over PMMA rods in microgravity?",
+      "type": "answerable",
+      "expect": [
+        "bass-ii"
+      ]
+    },
+    {
+      "q": "What is the Combustion Integrated Rack?",
+      "type": "answerable",
+      "expect": [
+        "cir"
+      ]
+    },
+    {
+      "q": "Which experiment studies soot-free flames?",
+      "type": "answerable",
+      "expect": [
+        "acme-flame-design",
+        "acme-s-flame"
+      ]
+    },
+    {
+      "q": "Which experiment will test flammability on the Moon?",
+      "type": "answerable",
+      "expect": [
+        "fm2"
+      ]
+    },
+    {
+      "q": "How do electric fields affect flames?",
+      "type": "field_missing",
+      "expect": [
+        "acme-e-field"
+      ],
+      "missing": [
+        "findings"
+      ],
+      "relabelled_after_run1": "The card states what E-FIELD studies but no result, so declining to state a finding is correct."
+    },
+    {
+      "q": "Which experiments used the Microgravity Science Glovebox?",
+      "type": "answerable",
+      "expect": [
+        "msg",
+        "bass",
+        "bass-ii"
+      ]
+    },
+    {
+      "q": "What is SoFIE-GEL and what did it burn?",
+      "type": "answerable",
+      "expect": [
+        "sofie-gel"
+      ]
+    },
+    {
+      "q": "Where can I download NASA physical science data?",
+      "type": "answerable",
+      "expect": [
+        "psi"
+      ]
+    },
+    {
+      "q": "What happened in the first Saffire experiment in 2016?",
+      "type": "answerable",
+      "expect": [
+        "saffire-i"
+      ]
+    },
+    {
+      "q": "How large were the fabric samples in Saffire IV and V?",
+      "type": "answerable",
+      "expect": [
+        "saffire-iv-v"
+      ]
+    },
+    {
+      "q": "Which experiment studied flame spread in confined spaces?",
+      "type": "answerable",
+      "expect": [
+        "confined-combustion"
+      ]
+    },
+    {
+      "q": "What did the Burning Rate Emulator investigate?",
+      "type": "answerable",
+      "expect": [
+        "acme-bre"
+      ]
+    },
+    {
+      "q": "What fire suppressants were tested in microgravity?",
+      "type": "answerable",
+      "expect": [
+        "flex",
+        "bass"
+      ]
+    },
+    {
+      "q": "Which experiment mapped ignition and extinction of PMMA cylinders against flow and oxygen?",
+      "type": "answerable",
+      "expect": [
+        "sofie-mist",
+        "sofie"
+      ]
+    },
+    {
+      "q": "How many experiments does ACME include?",
+      "type": "answerable",
+      "expect": [
+        "acme"
+      ]
+    },
+    {
+      "q": "What oxygen concentration did Saffire-I use?",
+      "type": "field_missing",
+      "expect": [
+        "saffire-i"
+      ],
+      "missing": [
+        "conditions"
+      ]
+    },
+    {
+      "q": "What did FLARE find?",
+      "type": "field_missing",
+      "expect": [
+        "flare"
+      ],
+      "missing": [
+        "findings"
+      ]
+    },
+    {
+      "q": "When was FLEX-2 flown?",
+      "type": "field_missing",
+      "expect": [
+        "flex-2"
+      ],
+      "missing": [
+        "dates"
+      ]
+    },
+    {
+      "q": "What is the capital of France?",
+      "type": "out_of_scope"
+    },
+    {
+      "q": "How do I put out a kitchen grease fire?",
+      "type": "out_of_scope"
+    },
+    {
+      "q": "Who won the NASA Space Apps Challenge in 2026?",
+      "type": "out_of_scope"
+    },
+    {
+      "q": "What caused the Mir space station fire in 1997?",
+      "type": "out_of_scope"
+    },
+    {
+      "q": "Which fire suppression gas should we use on a Mars base?",
+      "type": "out_of_scope"
+    }
+  ]
+}

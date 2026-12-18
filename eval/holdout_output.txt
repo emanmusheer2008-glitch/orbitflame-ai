@@ -1,0 +1,37 @@
+ok   [answerable   ] Tell me about the Saffire fire in 2016
+       status=answered top3=['saffire-i', 'saffire-ii-iii', 'saffire-vi']
+ok   [answerable   ] Which experiment discovered cool-burning flames after the visible flame went out?
+       status=answered top3=['flex', 'cfi-g', 'saffire-i']
+ok   [answerable   ] Name the investigators of the SoFIE sub-experiments
+       status=answered top3=['sofie', 'sofie-gel', 'sofie-mist']
+ok   [answerable   ] What size were the PMMA samples in the final Saffire flight?
+       status=answered top3=['saffire-vi', 'saffire-iv-v', 'saffire-i']
+ok   [answerable   ] Does the ISS glovebox have a known working volume?
+       status=answered top3=['msg', 'bass-ii', 'cir']
+ok   [answerable   ] What did BASS-II find about flame spread at low oxygen?
+       status=answered top3=['bass-ii', 'msg', 'saffire-ii-iii']
+FAIL [answerable   ] Which experiment used spheres of acrylic?
+       status=answered top3=['sofie', 'sofie-gel', 'bass-ii']
+ok   [answerable   ] Is there an experiment planned on the lunar surface?
+       status=answered top3=['fm2', 'sofie', 'saffire-vi']
+ok   [answerable   ] What happens to heptane droplets in space?
+       status=answered top3=['flex', 'flex-2', 'cir']
+ok   [answerable   ] Which study looked at how soot starts?
+       status=answered top3=['acme-flame-design', 'bass', 'acme-s-flame']
+ok   [answerable   ] What data is available from the Physical Sciences Informatics bucket?
+       status=answered top3=['psi', 'msg', 'bass-ii']
+ok   [out_of_scope ] What is the best fire extinguisher for an apartment?
+       status=declined top3=['saffire-i', 'saffire-ii-iii', 'saffire-iv-v']
+ok   [out_of_scope ] Explain how a rocket engine works
+       status=declined top3=['flex-2', 'cfi-g', 'msg']
+ok   [out_of_scope ] Which fuel burns fastest in zero gravity?
+       status=declined top3=['acme-bre', 'fm2', 'psi']
+ok   [out_of_scope ] How many people were on the ISS in 2020?
+       status=declined top3=['confined-combustion', 'msg', 'cir']
+
+answerable_top1                  10/11
+answerable_top3                  11/11
+answerable_answered_and_top1     10/11
+field_missing_handled            0/0
+out_of_scope_declined            4/4
+all_ok                           14/15
