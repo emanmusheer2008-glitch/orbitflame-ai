@@ -1,0 +1,20 @@
+{
+  "bm25": {"k1": 1.5, "b": 0.75},
+  "field_weights": {"name": 3, "aliases": 3, "tags": 2, "facility": 2, "summary": 1, "facts": 1},
+  "abstain": {"min_matched_ratio": 0.5},
+  "name_boost": 4.0,
+  "name_patterns": ["saffire", "bass", "flex", "sofie", "acme"],
+  "stopwords": ["a", "an", "the", "of", "in", "on", "at", "to", "for", "from", "by", "with", "and", "or", "is", "are", "was", "were", "be", "been", "do", "does", "did", "how", "what", "which", "who", "whom", "where", "when", "why", "can", "could", "should", "would", "will", "i", "we", "you", "it", "its", "this", "that", "these", "those", "there", "their", "me", "my", "our", "about", "use", "used", "using", "any", "some", "tell", "give", "show", "much", "many", "happen", "happened"],
+  "synonyms": {"o2": ["oxygen"], "acrylic": ["pmma"], "plexiglass": ["pmma"], "moon": ["lunar"], "lunar": ["moon"]},
+  "intents": {
+    "dates": ["when", "year", "date", "dates", "flown", "launched", "ran"],
+    "materials": ["material", "materials", "fuel", "fuels", "sample", "samples", "burn", "burned", "burning", "burnt"],
+    "conditions": ["pressure", "atmosphere", "condition", "conditions", "concentration", "level"],
+    "measurements": ["measure", "measured", "measurement", "measurements", "sensor", "sensors"],
+    "findings": ["find", "found", "finding", "findings", "result", "results", "learn", "learned", "discover", "discovered", "show", "showed", "affect", "affects", "effect", "effects"],
+    "people": ["who", "investigator", "led", "lead", "principal", "pi"],
+    "where": ["where", "facility", "located", "location"],
+    "purpose": ["why", "goal", "purpose", "aim", "objective"],
+    "data": ["download", "dataset", "datasets"]
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "meta": {
+    "title": "OrbitFlame experiment cards",
+    "curated": "2026-12",
+    "scope": "24 cards about NASA microgravity combustion and spacecraft fire safety research, written from public NASA pages and two journal papers.",
+    "method": "Each fact is a short paraphrase of one source and carries that source's id. A field is filled only when a source states it; otherwise the card has no fact for that field. Pages were read through an AI-assisted fetch and summary, so open the source link before relying on any fact.",
+    "human_verified": false,
+    "fields": ["purpose", "where", "dates", "materials", "conditions", "measurements", "findings", "people", "data", "context"]
+  },
+  "sources": {
+    "s_saffire_i": {"title": "NASA Ignites Fire Experiment Aboard Space Cargo Ship", "publisher": "NASA Glenn", "kind": "nasa_article", "url": "https://www.nasa.gov/centers-and-facilities/glenn/nasa-ignites-fire-experiment-aboard-space-cargo-ship/"},
+    "s_saffire_final": {"title": "Flame Burns Out on NASA's Long-Running Spacecraft Fire Experiment", "publisher": "NASA", "kind": "nasa_article", "url": "https://www.nasa.gov/humans-in-space/flame-burns-out-on-nasas-long-running-spacecraft-fire-experiment/"},
+    "s_saffire45": {"title": "Fire Safety Implications of Preliminary Results from Saffire IV and V Experiments on Large Scale Spacecraft Fires (ICES-2021-266)", "publisher": "NASA Technical Reports Server", "kind": "ntrs_record", "url": "https://ntrs.nasa.gov/citations/20210011521"},
+    "s_saffire6": {"title": "Preliminary Results from the Saffire VI Experiment (ICES-2024-365)", "publisher": "NASA Technical Reports Server", "kind": "ntrs_record", "url": "https://ntrs.nasa.gov/citations/20240002981"},
+    "s_saffire_bg": {"title": "Preliminary Results from the Saffire VI Experiment (ICES 2024 presentation)", "publisher": "NASA Technical Reports Server", "kind": "ntrs_record", "url": "https://ntrs.nasa.gov/citations/20240007488"},
+    "s_studying": {"title": "Studying Combustion and Fire Safety", "publisher": "NASA", "kind": "nasa_article", "url": "https://www.nasa.gov/missions/station/studying-combustion-and-fire-safety/"},
+    "s_why": {"title": "Why NASA is studying flames in space (Oct 2024)", "publisher": "NASA Science", "kind": "nasa_article", "url": "https://science.nasa.gov/?p=426601"},
+    "s_acme": {"title": "ACME mission page", "publisher": "NASA Science", "kind": "nasa_article", "url": "https://science.nasa.gov/mission/acme"},
+    "s_acme_inv": {"title": "Advanced Combustion Microgravity Experiment (ACME) Facility", "publisher": "NASA Science", "kind": "nasa_article", "url": "https://science.nasa.gov/biological-physical/investigations/acme/"},
+    "s_acme_fact": {"title": "ACME fact sheet (PDF)", "publisher": "NASA", "kind": "nasa_article", "url": "https://www.nasa.gov/wp-content/uploads/2025/07/advanced-combustion-via-microgravity-experiments-acme.pdf"},
+    "s_acme_end": {"title": "ACME: Advanced Combustion via Microgravity Experiments (meeting abstract)", "publisher": "NASA Technical Reports Server", "kind": "ntrs_record", "url": "https://ntrs.nasa.gov/citations/20220015583"},
+    "s_cfig": {"title": "Cool Flames Created During a First for International Space Station Research", "publisher": "NASA", "kind": "nasa_article", "url": "https://www.nasa.gov/mission_pages/station/research/news/Cool_Flames_First_for_ISS"},
+    "s_acme_news": {"title": "NASA news item listing the six ACME experiments", "publisher": "NASA", "kind": "nasa_article", "url": "https://www.nasa.gov/?p=96465"},
+    "s_flex_tp": {"title": "Detailed Results from the Flame Extinguishment Experiment (FLEX) March 2009 to December 2011 (NASA/TP-2015-216046)", "publisher": "NASA Technical Reports Server", "kind": "ntrs_record", "url": "https://ntrs.nasa.gov/citations/20150023456"},
+    "s_flex_will": {"title": "MDCA-FLEX research summary", "publisher": "NASA Technical Reports Server", "kind": "ntrs_record", "url": "https://ntrs.nasa.gov/citations/20090014812"},
+    "s_flex_paper": {"title": "First results from isolated droplet combustion experiments on the ISS (FLEX overview)", "publisher": "Microgravity Science and Technology (Springer)", "kind": "journal", "url": "https://link.springer.com/doi/10.1007/s12217-014-9372-2"},
+    "s_ucsd": {"title": "How do you fight fire in space? Experiments provide some answers", "publisher": "UC San Diego", "kind": "university_news", "url": "https://today.ucsd.edu/story/how_do_you_fight_fire_in_space_experiments_provide_some_answers"},
+    "s_gipoc": {"title": "ISS Fluids and Combustion Facility: Combustion Integrated Rack Operations", "publisher": "NASA Glenn Payload Operations Center", "kind": "nasa_article", "url": "https://gipoc.grc.nasa.gov/wp/fcf-cir"},
+    "s_sofie": {"title": "Solid Fuel Ignition and Extinction (SoFIE) Project on ISS", "publisher": "NASA Technical Reports Server", "kind": "ntrs_record", "url": "https://ntrs.nasa.gov/citations/20200000361"},
+    "s_bass_news": {"title": "NASA station research news on BASS-II", "publisher": "NASA", "kind": "nasa_article", "url": "https://www.nasa.gov/?p=73941"},
+    "s_bass_ntrs": {"title": "Burning and Suppression of Solids-II (BASS-II) Summary Report", "publisher": "NASA Technical Reports Server", "kind": "ntrs_record", "url": "https://ntrs.nasa.gov/citations/20210011385"},
+    "s_bass_obj": {"title": "Combustion of Solids in Microgravity: Results from the BASS-II Experiment", "publisher": "NASA Technical Reports Server", "kind": "ntrs_record", "url": "https://ntrs.nasa.gov/citations/20160000593"},
+    "s_bass1": {"title": "BASS (Burning and Suppression of Solids) results presentation", "publisher": "NASA Technical Reports Server", "kind": "ntrs_record", "url": "https://ntrs.nasa.gov/citations/20140011099"},
+    "s_sci_rep": {"title": "The Effect of Gravity on Flame Spread over PMMA Cylinders (Scientific Reports, 2018)", "publisher": "Scientific Reports (Springer Nature)", "kind": "journal", "url": "https://link.springer.com/10.1038/s41598-017-18398-4"},
+    "s_li_ices": {"title": "Effects of Confinement on Flame Spread in Microgravity (ICES-2020-407)", "publisher": "NSF Public Access Repository", "kind": "journal", "url": "https://par.nsf.gov/servlets/purl/10205846"},
+    "s_cir": {"title": "Fire and Flame Research in the International Space Station's Combustion Integrated Rack", "publisher": "NASA Technical Reports Server", "kind": "ntrs_record", "url": "https://ntrs.nasa.gov/citations/20250001364"},
+    "s_msg_ices": {"title": "Results from on-board CSA-CP and CDM Sensor Readings during BASS-II (ICES-2015-196)", "publisher": "NASA Technical Reports Server", "kind": "ntrs_record", "url": "https://ntrs.nasa.gov/citations/20150019858"},
+    "s_psi": {"title": "NASA Physical Sciences Informatics (PSI) on AWS Open Data", "publisher": "Registry of Open Data on AWS", "kind": "data_registry", "url": "https://registry.opendata.aws/nasa-psi/"}
+  },
+  "cards": [
+    {
+      "id": "saffire-i", "name": "Saffire-I", "full_name": "Spacecraft Fire Experiment I", "kind": "experiment",
+      "facility": "Cygnus", "aliases": ["Saffire-1", "Spacecraft Fire Experiment"],
+      "tags": ["large-scale", "solid fuel", "spacecraft fire", "cotton-fiberglass"],
+      "summary": "First of the Saffire fire experiments: a large cotton-fiberglass sample was burned in an uncrewed Cygnus cargo spacecraft in 2016.",
+      "years": [2016, 2016], "years_note": "Sample ignited 14 June 2016 (s_saffire_i).",
+      "facts": [
+        {"field": "purpose", "text": "First part of a three-part experiment, flown on three Cygnus flights, on large-scale flame spread and material flammability limits.", "source": "s_saffire_i"},
+        {"field": "where", "text": "Uncrewed Cygnus cargo spacecraft; enclosure about 0.5 m wide, 1 m deep and 1.3 m long with a flow duct and an avionics bay.", "source": "s_saffire_i"},
+        {"field": "dates", "text": "Cygnus launched on an Atlas V on 22 March 2016; the sample was ignited by a hot wire on 14 June 2016, commanded from Dulles, Virginia.", "source": "s_saffire_i"},
+        {"field": "materials", "text": "Cotton-fiberglass blend sample, 0.4 m wide and 1 m long.", "source": "s_saffire_i"},
+        {"field": "measurements", "text": "High-resolution imagery and data on flame behavior and smoke patterns, plus telemetry confirming the burn.", "source": "s_saffire_i"},
+        {"field": "findings", "text": "Preliminary data indicated the sample burned for about 8 minutes.", "source": "s_saffire_i"},
+        {"field": "data", "text": "More than 25 gigabits returned, including 40,989 images and data files; Cygnus kept orbiting and transmitting for six days after ignition.", "source": "s_saffire_i"},
+        {"field": "context", "text": "Before this experiment, the largest fire experiment flown in space was about the size of an index card.", "source": "s_saffire_i"}
+      ],
+      "limits": ["The page reports preliminary data only.", "It does not say which Cygnus flight each Saffire part used."]
+    },
+    {
+      "id": "saffire-ii-iii", "name": "Saffire-II and Saffire-III", "full_name": "Spacecraft Fire Experiments II and III", "kind": "experiment",
+      "facility": "Cygnus", "aliases": ["Saffire-II", "Saffire-III", "Saffire 2", "Saffire 3"],
+      "tags": ["large-scale", "thin fuel", "flammability limits", "spacecraft fire"],
+      "summary": "The second and third Saffire flights; the sources read give only their years and the general topic.",
+      "years": [2016, 2017], "years_note": "The source says Saffire I to III flew in 2016 and 2017.",
+      "facts": [
+        {"field": "dates", "text": "Saffire I to III flew in 2016 and 2017.", "source": "s_saffire_bg"},
+        {"field": "purpose", "text": "Saffire I to III examined fire growth on thin fuels and flammability limits.", "source": "s_saffire_bg"},
+        {"field": "context", "text": "The Saffire idea was first conceived in 2003 for a different spacecraft and first funded in 2011.", "source": "s_saffire_bg"}
+      ],
+      "limits": ["Materials, conditions and results of these two flights are not stated in the sources read."]
+    },
+    {
+      "id": "saffire-iv-v", "name": "Saffire-IV and Saffire-V", "full_name": "Spacecraft Fire Experiments IV and V", "kind": "experiment",
+      "facility": "Cygnus", "aliases": ["Saffire-IV", "Saffire-V", "Saffire 4", "Saffire 5", "Saffire IV and V"],
+      "tags": ["large-scale", "solid fuel", "PMMA", "cotton", "spacecraft fire", "oxygen calorimetry"],
+      "summary": "Large-sample fires in Cygnus after it left the space station, studying flame spread and growth and the effect of the fire on the whole vehicle.",
+      "years": null, "years_note": "Flight dates are not stated in the sources read.",
+      "facts": [
+        {"field": "purpose", "text": "Study how flames spread and grow over large solid fuel samples and how the fire affects a pressurized spacecraft; developed by NASA's Advanced Exploration Systems Division.", "source": "s_saffire45"},
+        {"field": "where", "text": "Inside the Cygnus spacecraft in orbit after it departed the International Space Station.", "source": "s_saffire45"},
+        {"field": "materials", "text": "PMMA, cotton fabric and a cotton/fiberglass blend; all samples 40 cm wide, 18 cm long for PMMA and up to 50 cm for the fabrics.", "source": "s_saffire45"},
+        {"field": "materials", "text": "Saffire-IV burned a cotton and fiberglass composite fabric.", "source": "s_studying"},
+        {"field": "measurements", "text": "Video, flame spread rate, flame temperature, radiant heat output, energy release by oxygen calorimetry, CO2 and temperature at six locations, plus CO, O2, HF and HCl gas levels and aerosols.", "source": "s_saffire45"},
+        {"field": "findings", "text": "The fires measurably changed vehicle pressure, temperature and CO2 concentration, yet despite heat release rates up to 10 kW the average vehicle conditions did not reach unacceptable levels (preliminary).", "source": "s_saffire45"},
+        {"field": "findings", "text": "Results from the Saffire series help estimate heat release rates and show that lower pressure slows flame spread.", "source": "s_studying"},
+        {"field": "context", "text": "The same flights also tested a post-fire cleanup system, vehicle volume measurements and the transport of acid gases.", "source": "s_saffire45"},
+        {"field": "people", "text": "Authors are mainly from NASA Glenn Research Center, with co-authors from USRA, Johnson Space Center and several international institutions.", "source": "s_saffire45"}
+      ],
+      "limits": ["The abstract does not say which flight the 10 kW figure belongs to.", "Results are preliminary (a 2021 conference paper)."]
+    },
+    {
+      "id": "saffire-vi", "name": "Saffire-VI", "full_name": "Spacecraft Fire Experiment VI", "kind": "experiment",
+      "facility": "Cygnus", "aliases": ["Saffire 6", "Saffire VI", "final Saffire"],
+      "tags": ["large-scale", "solid fuel", "PMMA", "Nomex", "cotton", "spacecraft fire", "higher oxygen", "lower pressure"],
+      "summary": "The final Saffire flight: 19 runs in a Cygnus flow unit, at higher oxygen and lower pressure than earlier flights to mimic a crewed spacecraft.",
+      "years": [2023, 2024], "years_note": "Launched to the ISS in August 2023; ended 9 January when Cygnus re-entered (NASA's page gives the day without the year; the article is from early 2024).",
+      "facts": [
+        {"field": "purpose", "text": "Final and sixth experiment of the Spacecraft Fire Safety Demonstration Project, run at higher oxygen concentration and lower pressure than earlier tests to simulate crewed spacecraft conditions.", "source": "s_saffire_final"},
+        {"field": "where", "text": "A flow unit (described as a wind tunnel) inside an uninhabited Northrop Grumman Cygnus that had already left the space station.", "source": "s_saffire_final"},
+        {"field": "dates", "text": "Launched to the ISS in August 2023 and ended on 9 January when Cygnus burned up in planned re-entry; the Saffire project began in 2016.", "source": "s_saffire_final"},
+        {"field": "materials", "text": "Plexiglass (PMMA), cotton, Nomex and SIBAL (cotton-fiberglass) fabrics, ignited by an electrically heated wire.", "source": "s_saffire_final"},
+        {"field": "materials", "text": "In the one test described in the abstract, samples were all 41 cm wide: a thin cotton/fiberglass sheet 50 cm long, 1 cm thick PMMA burning on two sides, 0.5 cm thick PMMA burning on one side, and Nomex fabric.", "source": "s_saffire6"},
+        {"field": "conditions", "text": "There were 19 experiment runs in which the team and Northrop Grumman adjusted the air conditions.", "source": "s_saffire_final"},
+        {"field": "measurements", "text": "Heat release and combustion product data, which can be used as model inputs to predict fire outcomes in a vehicle.", "source": "s_saffire_final"},
+        {"field": "measurements", "text": "Flame heat release, overall temperature rise and changes in CO2 and CO concentration.", "source": "s_saffire6"},
+        {"field": "findings", "text": "For the one test reported, temperature and pressure rises were less significant than the increases in CO2 and CO (preliminary).", "source": "s_saffire6"},
+        {"field": "people", "text": "Principal investigator Dr. David Urban and project manager Dr. Gary Ruff, both at NASA Glenn Research Center.", "source": "s_saffire_final"}
+      ],
+      "limits": ["The abstract reports one test only.", "The abstract says these tests spanned 1.5 to 3.2 kW in free air volumes of 17 to 19 cubic meters, but it is not clear whether that covers the whole series or this flight.", "The sources read do not give the oxygen percentage or pressure."]
+    },
+    {
+      "id": "flex", "name": "FLEX", "full_name": "Flame Extinguishment Experiment", "kind": "experiment",
+      "facility": "CIR", "aliases": ["MDCA-FLEX", "Flame Extinguishment Experiment", "droplet combustion"],
+      "tags": ["droplet", "liquid fuel", "suppression", "cool flames", "heptane", "methanol"],
+      "summary": "Droplet-burning experiments on the ISS that tested how well fire suppressants work and led to the discovery of cool flames.",
+      "years": [2009, 2011], "years_note": "March 2009 to December 2011 (s_flex_tp).",
+      "facts": [
+        {"field": "purpose", "text": "Analyze how effective fire suppressants are in microgravity and quantify the effect of different possible crew atmospheres on suppression.", "source": "s_flex_will"},
+        {"field": "where", "text": "Multi-User Droplet Combustion Apparatus (MDCA) inside the chamber of the Combustion Integrated Rack in the Destiny module of the ISS.", "source": "s_flex_tp"},
+        {"field": "dates", "text": "March 2009 to December 2011.", "source": "s_flex_tp"},
+        {"field": "materials", "text": "Small drops of heptane or methanol burned for about 20 seconds inside a spherically symmetric flame.", "source": "s_ucsd"},
+        {"field": "findings", "text": "Led to the discovery of a type of cool flame: after the visible flame went out the fuel kept reacting, giving carbon monoxide and formaldehyde, and the effect lasted longer in microgravity than on Earth.", "source": "s_studying"},
+        {"field": "findings", "text": "As the ambient oxygen fraction was lowered, the droplet diameter at diffusive extinction grew and the diameter at radiative extinction shrank, which established a new burning regime.", "source": "s_flex_paper"},
+        {"field": "people", "text": "Principal investigator for MDCA-FLEX: Forman A. Williams, University of California San Diego.", "source": "s_flex_will"},
+        {"field": "data", "text": "The NASA technical publication reports the first 284 tests and presents the results without interpreting them.", "source": "s_flex_tp"}
+      ],
+      "limits": ["NASA's cool-flame discovery story dates the discovery to 2012, after the 2009 to 2011 run period, because it came from analysing the data."]
+    },
+    {
+      "id": "flex-2", "name": "FLEX-2", "full_name": "Flame Extinguishment Experiment-2", "kind": "experiment",
+      "facility": "CIR", "aliases": ["FLEX 2", "FLEX2"],
+      "tags": ["droplet", "liquid fuel", "soot", "fuel mixtures", "evaporation"],
+      "summary": "Follow-up droplet experiments: burning rates, soot formation and how liquid fuel mixtures evaporate before burning.",
+      "years": null, "years_note": "No dates stated in the sources read.",
+      "facts": [
+        {"field": "purpose", "text": "Study how quickly fuel droplets burn, the conditions for soot formation, and how mixtures of liquid fuels evaporate before burning.", "source": "s_studying"},
+        {"field": "purpose", "text": "Aims to recreate conditions closer to what happens in a combustion engine; findings could support cleaner fuels.", "source": "s_ucsd"},
+        {"field": "where", "text": "Listed among the Combustion Integrated Rack experiments, with FLEX-2J and FLEX-ICE-GA.", "source": "s_gipoc"},
+        {"field": "people", "text": "Forman A. Williams (UC San Diego) was working on FLEX-2 when the university story was written.", "source": "s_ucsd"}
+      ],
+      "limits": ["No dates, conditions or results are stated in the sources read."]
+    },
+    {
+      "id": "acme", "name": "ACME", "full_name": "Advanced Combustion via Microgravity Experiments", "kind": "experiment_series",
+      "facility": "CIR", "aliases": ["Advanced Combustion via Microgravity Experiments", "ACME project"],
+      "tags": ["gaseous fuel", "non-premixed", "laminar flames", "soot", "fuel efficiency", "pollutants"],
+      "summary": "A set of independent studies of laminar, non-premixed flames of gaseous fuels, run on one modular hardware set in the Combustion Integrated Rack.",
+      "years": [2017, 2022], "years_note": "November 2017 to February 2022 (s_acme_end).",
+      "facts": [
+        {"field": "purpose", "text": "Primary goal: better fuel efficiency and less pollution in practical combustion on Earth. Secondary goal: spacecraft fire prevention through research on materials flammability.", "source": "s_acme_inv"},
+        {"field": "where", "text": "Combustion Integrated Rack on the ISS, using a single modular set of hardware; a precursor, SLICE, ran in the Microgravity Science Glovebox in early 2012.", "source": "s_acme_fact"},
+        {"field": "dates", "text": "ISS testing ran from November 2017 to February 2022.", "source": "s_acme_end"},
+        {"field": "materials", "text": "Laminar, non-premixed flames of gaseous fuels; three of the studies used porous spherical burners to give nominally one-dimensional flames.", "source": "s_acme_end"},
+        {"field": "context", "text": "NASA pages disagree on the count: the mission page says five independent experiments, later NASA sources say six (the sixth is the Cool Flames Investigation with Gases).", "source": "s_acme_end"}
+      ],
+      "limits": ["The mission page reports no experimental results; see the sub-experiment cards."]
+    },
+    {
+      "id": "acme-bre", "name": "ACME BRE", "full_name": "Burning Rate Emulator", "kind": "experiment",
+      "facility": "CIR", "aliases": ["BRE", "Burning Rate Emulator"],
+      "tags": ["materials flammability", "spacecraft fire prevention", "gaseous fuel", "partial gravity"],
+      "summary": "ACME's spacecraft-safety experiment: it used gaseous fuels to emulate how solid and liquid materials burn.",
+      "years": null, "years_note": "No separate dates stated.",
+      "facts": [
+        {"field": "purpose", "text": "Study materials flammability, including extinction and the conditions for sustained burning, and test whether existing flammability test methods apply in low and partial gravity.", "source": "s_acme"},
+        {"field": "materials", "text": "Burned gaseous fuels to simulate the flammability of solid and liquid materials.", "source": "s_studying"},
+        {"field": "measurements", "text": "NASA cites an analysis of 59 burn tests covering heat flow, flame size and fuel mixture flow.", "source": "s_studying"}
+      ],
+      "limits": ["The 59-test analysis is cited; its conclusions are not stated in the sources read."]
+    },
+    {
+      "id": "acme-cld-flame", "name": "ACME CLD Flame", "full_name": "Coflow Laminar Diffusion Flame", "kind": "experiment",
+      "facility": "CIR", "aliases": ["CLD Flame", "Coflow Laminar Diffusion Flame"],
+      "tags": ["gaseous fuel", "soot", "chemical kinetics", "modeling"],
+      "summary": "ACME study aimed at widening the range of flame conditions that models can predict accurately.",
+      "years": null, "years_note": "No separate dates stated.",
+      "facts": [
+        {"field": "purpose", "text": "Widen the range of flame conditions that can be predicted accurately by developing and verifying chemical kinetic and soot formation submodels.", "source": "s_acme"}
+      ],
+      "limits": ["No fuels, conditions or results are stated in the sources read."]
+    },
+    {
+      "id": "acme-e-field", "name": "ACME E-FIELD Flames", "full_name": "Electric-Field Effects on Laminar Diffusion Flames", "kind": "experiment",
+      "facility": "CIR", "aliases": ["E-FIELD", "E-FIELD Flames", "electric field flames"],
+      "tags": ["electric field", "ions", "non-premixed", "flame control"],
+      "summary": "ACME study of how flames make ions and whether those ions let an electric field control a non-premixed flame.",
+      "years": null, "years_note": "No separate dates stated.",
+      "facts": [
+        {"field": "purpose", "text": "Study how flames produce ions and whether those ions can be used to control non-premixed flames.", "source": "s_acme"}
+      ],
+      "limits": ["No fuels, conditions or results are stated in the sources read."]
+    },
+    {
+      "id": "acme-flame-design", "name": "ACME Flame Design", "full_name": "Flame Design", "kind": "experiment",
+      "facility": "CIR", "aliases": ["Flame Design"],
+      "tags": ["soot", "soot-free flames", "oxygen-enriched combustion", "non-premixed"],
+      "summary": "ACME study of how soot starts and can be controlled, to design soot-free flames for oxygen-enriched burning.",
+      "years": null, "years_note": "No separate dates stated.",
+      "facts": [
+        {"field": "purpose", "text": "Study soot inception and control in order to optimize oxygen-enriched combustion and design robust, soot-free non-premixed flames.", "source": "s_acme"},
+        {"field": "measurements", "text": "NASA describes the work as studying how much soot forms under different flame conditions.", "source": "s_studying"}
+      ],
+      "limits": ["No fuels or quantitative results are stated in the sources read."]
+    },
+    {
+      "id": "acme-s-flame", "name": "ACME s-Flame", "full_name": "Structure and Response of Spherical Flames", "kind": "experiment",
+      "facility": "CIR", "aliases": ["s-Flame", "sFlame", "spherical flames"],
+      "tags": ["spherical flames", "soot-free", "sooty", "extinction", "flame dynamics"],
+      "summary": "ACME study of the structure and behavior, including extinction, of spherical soot-free and sooty flames.",
+      "years": null, "years_note": "No separate dates stated.",
+      "facts": [
+        {"field": "purpose", "text": "Study the structure and dynamics, including extinction, of soot-free and sooty flames.", "source": "s_acme"}
+      ],
+      "limits": ["No fuels, conditions or results are stated in the sources read."]
+    },
+    {
+      "id": "cfi-g", "name": "CFI-G", "full_name": "Cool Flames Investigation with Gases", "kind": "experiment",
+      "facility": "CIR", "aliases": ["Cool Flames Investigation", "CFI", "CFI-G"],
+      "tags": ["cool flames", "gaseous fuel", "non-premixed", "engines"],
+      "summary": "ISS tests in June 2021 that produced the first spherical non-premixed cool flames of gaseous fuels.",
+      "years": [2021, 2021], "years_note": "Tests in June 2021 (s_cfig).",
+      "facts": [
+        {"field": "dates", "text": "Tests were run on the ISS in June 2021; the investigation was sponsored by the ISS U.S. National Laboratory.", "source": "s_cfig"},
+        {"field": "findings", "text": "First time spherical non-premixed cool flames were observed burning gaseous fuels; they formed without heated reactants, pulsed plasma or ozone, which ground tests need.", "source": "s_acme_news"},
+        {"field": "findings", "text": "Cool flames give off little heat or light, so they were too faint to see live; the team found three of them in thermal radiation and burner temperature data after the hot flame went out.", "source": "s_cfig"},
+        {"field": "purpose", "text": "Results could lead to cleaner, more efficient internal combustion engines, because engine technology is trending toward lower temperatures.", "source": "s_cfig"}
+      ],
+      "limits": ["Fuels and test conditions are not stated in the sources read."]
+    },
+    {
+      "id": "sofie", "name": "SoFIE", "full_name": "Solid Fuel Ignition and Extinction", "kind": "experiment_series",
+      "facility": "CIR", "aliases": ["Solid Fuel Ignition and Extinction", "SoFIE project"],
+      "tags": ["solid fuel", "PMMA", "ignition", "extinction", "flammability", "spacesuit"],
+      "summary": "A Combustion Integrated Rack insert holding several solid-fuel studies of ignition, flame growth and extinction.",
+      "years": null, "years_note": "The project paper gives no calendar dates.",
+      "facts": [
+        {"field": "purpose", "text": "Study ignition and flammability of solid spacecraft materials in practical shapes and realistic atmospheres, improve spacesuit and cabin material choices, validate 1-g flammability test protocols for low gravity, and study suppression by dilution, reduced flow and venting.", "source": "s_sofie"},
+        {"field": "where", "text": "Combustion Integrated Rack with the SoFIE insert, internal fans, an igniter wire, cameras, ceramic radiant heaters up to 800 W and a gas chromatograph.", "source": "s_sofie"},
+        {"field": "materials", "text": "PMMA (acrylic) as cylinders, rods, thick slabs, thin sheets and spheres, plus engineering material sheets in SMuRF.", "source": "s_sofie"},
+        {"field": "people", "text": "Sub-experiments: MIST (Carlos Fernandez-Pello, UC Berkeley), SMuRF (Sandra Olson, NASA Glenn), NCA (Fletcher Miller, SDSU), RTDFS (Subrata Bhattacharjee, SDSU) and GEL (James T'ien, Case Western Reserve); Paul Ferkul presented the project.", "source": "s_sofie"},
+        {"field": "findings", "text": "In the thin-sheet study, flow speeds below 2 cm/s led to radiative quenching and a flame neared blow-off as flow passed 40 cm/s (0.1 mm PMMA).", "source": "s_sofie"},
+        {"field": "context", "text": "A 2024 NASA page lists NCA and SMuRF as experiments planned for the future.", "source": "s_why"}
+      ],
+      "limits": ["The project paper is a plan-stage presentation; sample counts and sizes are not copied here because they were not double-checked."]
+    },
+    {
+      "id": "sofie-gel", "name": "SoFIE-GEL", "full_name": "SoFIE Growth and Extinction Limit", "kind": "experiment",
+      "facility": "CIR", "aliases": ["GEL", "Growth and Extinction Limit"],
+      "tags": ["solid fuel", "PMMA", "spheres", "flame growth", "extinction", "fuel temperature"],
+      "summary": "First SoFIE study to fly: flame growth and extinction on solid PMMA spheres, including the effect of heating the fuel.",
+      "years": null, "years_note": "NASA gives the first test as 13 January but no year in the page read.",
+      "facts": [
+        {"field": "purpose", "text": "Analyze flame growth and extinction over PMMA spheres, including the effect of internal heating, and how fuel temperature affects material flammability.", "source": "s_sofie"},
+        {"field": "dates", "text": "Its first Combustion Integrated Rack test was on 13 January; the page does not give the year.", "source": "s_why"},
+        {"field": "materials", "text": "Solid spherical samples; it is the first experiment in the SoFIE series.", "source": "s_studying"},
+        {"field": "findings", "text": "Results agree with model predictions.", "source": "s_studying"},
+        {"field": "findings", "text": "An image sequence shows a flame that starts yellow and sooty, turns bluer and shrinks, and goes out as ambient pressure drops.", "source": "s_why"},
+        {"field": "people", "text": "Principal investigator James T'ien, Case Western Reserve University.", "source": "s_sofie"}
+      ],
+      "limits": ["No numeric results are stated in the sources read."]
+    },
+    {
+      "id": "sofie-mist", "name": "SoFIE-MIST", "full_name": "Material Ignition and Suppression Test", "kind": "experiment",
+      "facility": "CIR", "aliases": ["MIST", "Material Ignition and Suppression Test"],
+      "tags": ["solid fuel", "PMMA", "ignition", "suppression", "radiant heat", "flow"],
+      "summary": "SoFIE study that maps when PMMA cylinders ignite and go out as flow, oxygen and radiant heat change.",
+      "years": null, "years_note": "No dates stated in the sources read.",
+      "facts": [
+        {"field": "purpose", "text": "Map ignition and extinction of PMMA cylinders against flow, oxygen level and radiant flux.", "source": "s_sofie"},
+        {"field": "purpose", "text": "Together with GEL it helps study early flame growth and fire spread.", "source": "s_why"},
+        {"field": "people", "text": "Principal investigator Carlos Fernandez-Pello, UC Berkeley.", "source": "s_sofie"}
+      ],
+      "limits": ["No results are stated in the sources read."]
+    },
+    {
+      "id": "bass", "name": "BASS", "full_name": "Burning and Suppression of Solids", "kind": "experiment",
+      "facility": "MSG", "aliases": ["Burning and Suppression of Solids", "BASS-I"],
+      "tags": ["solid fuel", "suppression", "nitrogen", "flow duct", "glovebox"],
+      "summary": "The first BASS runs in the Microgravity Science Glovebox (2012): an early look at burning shapes and at nitrogen as a suppressant.",
+      "years": [2012, 2012], "years_note": "Ran on the station in 2012 (s_bass_news).",
+      "facts": [
+        {"field": "purpose", "text": "Gave an initial look at burning materials of different shapes and was used to assess how well nitrogen suppresses microgravity fires.", "source": "s_bass_news"},
+        {"field": "where", "text": "A small flow duct in the Microgravity Science Glovebox on the ISS; one paper gives its height as 7.8 cm.", "source": "s_li_ices"},
+        {"field": "conditions", "text": "Fuel samples sat in a small wind tunnel that could impose airflow up to 40 cm/s.", "source": "s_bass1"},
+        {"field": "dates", "text": "Ran on the space station in 2012.", "source": "s_bass_news"}
+      ],
+      "limits": ["Results are not stated in the sources read for this card; see BASS-II."]
+    },
+    {
+      "id": "bass-ii", "name": "BASS-II", "full_name": "Burning and Suppression of Solids-II", "kind": "experiment",
+      "facility": "MSG", "aliases": ["BASS II", "BASS-2", "Burning and Suppression of Solids-II"],
+      "tags": ["solid fuel", "PMMA", "oxygen", "flame spread", "extinction limits", "nitrogen dilution", "glovebox"],
+      "summary": "Five investigations in the Microgravity Science Glovebox on how oxygen, airflow and fuel shape change flame growth, spread and extinction.",
+      "years": null, "years_note": "Scheduled to run through August 2014; start date not stated in the sources read.",
+      "facts": [
+        {"field": "purpose", "text": "Study ignition, flame growth, flame spread and extinction limits for solids in low-speed flows, help bridge the 1-g NASA-STD-6001 Test 1 method and real microgravity burning, and give SoFIE investigators early data.", "source": "s_bass_obj"},
+        {"field": "where", "text": "Wind tunnel in the Microgravity Science Glovebox in the Destiny lab of the ISS; five investigations overseen by five research teams.", "source": "s_bass_news"},
+        {"field": "dates", "text": "Launched on the Orbital 1 cargo mission and scheduled to operate through August 2014.", "source": "s_bass_news"},
+        {"field": "materials", "text": "Fabric sheets and plastic slabs, cylinders and spheres; the thickest samples flown to date, according to principal investigator Sandra Olson.", "source": "s_bass_news"},
+        {"field": "conditions", "text": "Main variables were oxygen concentration, ventilation flow velocity, and fuel type, thickness and shape; it was the first ISS use of diluting the glovebox volume with nitrogen.", "source": "s_bass_ntrs"},
+        {"field": "findings", "text": "For black cast PMMA rods (6.4, 9.5 and 12.7 mm across), flame spread in microgravity was sustained at about 17 percent oxygen, while on Earth flames could not exist at 18 percent or less.", "source": "s_sci_rep"},
+        {"field": "findings", "text": "Below 19 percent oxygen flames spread faster in microgravity; at 21 percent they spread faster on Earth. The authors conclude the limiting oxygen concentration is lower in microgravity, which implies higher fire risk and harder suppression in spacecraft.", "source": "s_sci_rep"},
+        {"field": "people", "text": "Principal investigator Sandra Olson, NASA Glenn Research Center.", "source": "s_bass_news"}
+      ],
+      "limits": ["The oxygen result comes from one journal paper on PMMA rods, not from all five investigations."]
+    },
+    {
+      "id": "confined-combustion", "name": "Confined Combustion", "full_name": "Confined Combustion (ISS National Lab sponsored)", "kind": "experiment",
+      "facility": "CIR", "aliases": ["confined flame spread", "confinement"],
+      "tags": ["confinement", "flame spread", "solid fuel", "fire safety codes"],
+      "summary": "ISS study of how the shape and size of a confined space changes how fire spreads over solid fuel.",
+      "years": null, "years_note": "Cited papers are from 2021; flight dates not stated.",
+      "facts": [
+        {"field": "purpose", "text": "Examine flame spread in confined spaces of different shapes, informing structure design and fire safety codes.", "source": "s_why"},
+        {"field": "findings", "text": "Confinement can raise or lower the flammability of solid fuels depending on conditions.", "source": "s_studying"},
+        {"field": "where", "text": "Solid fuel combustion experiments aboard the ISS examined confinement effects on concurrent, purely forced-flow flame spread.", "source": "s_li_ices"}
+      ],
+      "limits": ["Materials and numbers are not stated in the NASA articles read."]
+    },
+    {
+      "id": "flare", "name": "FLARE", "full_name": "FLARE (JAXA-sponsored flammability experiment)", "kind": "experiment",
+      "facility": "other", "aliases": ["JAXA FLARE"],
+      "tags": ["flammability", "JAXA", "materials"],
+      "summary": "A JAXA-sponsored experiment on material flammability in microgravity; the NASA page read gives almost no detail.",
+      "years": null, "years_note": "No dates stated.",
+      "facts": [
+        {"field": "purpose", "text": "Tests the flammability of materials in microgravity; it is sponsored by JAXA.", "source": "s_studying"}
+      ],
+      "limits": ["No years, fuels or findings are stated in the source read."]
+    },
+    {
+      "id": "fm2", "name": "FM2", "full_name": "Flammability of Materials on the Moon", "kind": "planned",
+      "facility": "Lunar surface", "aliases": ["Flammability of Materials on the Moon", "lunar flammability"],
+      "tags": ["Moon", "lunar", "partial gravity", "flammability", "planned"],
+      "summary": "A planned study that would be the first flammability test on another world.",
+      "years": null, "years_note": "Planned, as of the October 2024 page.",
+      "facts": [
+        {"field": "purpose", "text": "Planned as the first flammability test on another world, run on the lunar surface to compare flame size, strength, intensity and spread with Earth gravity.", "source": "s_why"}
+      ],
+      "limits": ["Status is as of October 2024; check NASA for its current state."]
+    },
+    {
+      "id": "cir", "name": "Combustion Integrated Rack", "full_name": "Combustion Integrated Rack (CIR)", "kind": "facility",
+      "facility": "CIR", "aliases": ["CIR", "Combustion Integrated Rack", "Fluids and Combustion Facility"],
+      "tags": ["facility", "ISS", "Destiny", "chamber inserts"],
+      "summary": "The ISS rack in which most NASA flame experiments ran, operated remotely from NASA Glenn.",
+      "years": null, "years_note": "Facility, not an experiment; ISS combustion studies began in 2009.",
+      "facts": [
+        {"field": "where", "text": "Located in the US Laboratory module Destiny; developed and operated by NASA Glenn Research Center.", "source": "s_studying"},
+        {"field": "purpose", "text": "Main ISS facility for flame studies; it safely contains small-scale flames and needs little crew interaction.", "source": "s_why"},
+        {"field": "dates", "text": "ISS combustion studies, mostly in the CIR, have run since 2009.", "source": "s_cir"},
+        {"field": "context", "text": "Crew members set up the experiments and the tests are commanded remotely from NASA Glenn. The first five studies burned liquid droplets and the six after them burned gaseous fuels.", "source": "s_cir"},
+        {"field": "context", "text": "Different chamber inserts allow different studies, including the Multi-user Droplet Combustion Apparatus (FLEX), the ACME insert and the SoFIE insert.", "source": "s_studying"}
+      ],
+      "limits": []
+    },
+    {
+      "id": "msg", "name": "Microgravity Science Glovebox", "full_name": "Microgravity Science Glovebox (MSG)", "kind": "facility",
+      "facility": "MSG", "aliases": ["MSG", "Microgravity Science Glovebox", "glovebox"],
+      "tags": ["facility", "ISS", "Destiny", "glovebox", "containment"],
+      "summary": "The ISS glovebox that hosted BASS, BASS-II and the ACME precursor SLICE.",
+      "years": null, "years_note": "Facility, not an experiment.",
+      "facts": [
+        {"field": "where", "text": "In the Destiny lab of the ISS; supplies power, imaging and a level of containment for experiments such as BASS-II.", "source": "s_bass_obj"},
+        {"field": "conditions", "text": "The working volume is 0.25 cubic meters.", "source": "s_msg_ices"},
+        {"field": "context", "text": "SLICE, a precursor of ACME, ran in the glovebox in early 2012.", "source": "s_acme_fact"}
+      ],
+      "limits": []
+    },
+    {
+      "id": "psi", "name": "NASA PSI data on AWS", "full_name": "NASA Physical Sciences Informatics (PSI) on AWS Open Data", "kind": "data_source",
+      "facility": "other", "aliases": ["PSI", "Physical Sciences Informatics", "nasa-psi", "open data"],
+      "tags": ["data", "download", "S3", "open data", "reduced gravity"],
+      "summary": "Open bucket of reduced-gravity physical science data; the registry page names two datasets, neither of which is combustion.",
+      "years": null, "years_note": "Not an experiment.",
+      "facts": [
+        {"field": "data", "text": "Physical science data from experiments in reduced gravity (ISS, Space Shuttle flights, free-flyers) plus some ground studies; the registry page specifically names the Directional Solidification Insert and OASIS datasets.", "source": "s_psi"},
+        {"field": "data", "text": "Public S3 bucket nasa-psi in region us-west-2; no AWS account is needed (list it with the AWS CLI using --no-sign-request).", "source": "s_psi"},
+        {"field": "data", "text": "License: no restrictions on use; new data is added as soon as it is available.", "source": "s_psi"}
+      ],
+      "limits": ["The registry page does not name any combustion dataset. This prototype does not read the bucket."]
+    }
+  ]
+}
