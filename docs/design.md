@@ -1,6 +1,8 @@
 # System design
 
-This document describes how an AI research assistant for NASA's microgravity combustion data could work. It is a design, not an implementation.
+This document describes how an AI research assistant for NASA's microgravity combustion data could work.
+
+**Status (December 2026).** The full design below is the long-term target. A small part of it is now built as a prototype: curated experiment cards, keyword search, grounded answers that decline when a card cannot support them, a compare view, an evaluation set and a dashboard. Semantic search, a language model that writes the answers, and ingestion of real PSI data are **not** built. The table at the end of this file shows which is which.
 
 ## Goal
 
@@ -73,3 +75,17 @@ Measures: whether the correct experiment appears in the top three results, wheth
 - PSI datasets come in different formats, so card quality depends on how much each dataset page states.
 - Each dataset has its own terms of use, which have to be checked before reuse.
 - The system summarises published research. It is not a safety authority.
+
+## Built and not built
+
+| Part of the design | Status |
+|---|---|
+| Experiment cards with a source for every fact, empty when unstated | Built: 24 cards in `data/experiments.json`, written by hand from NASA pages |
+| Ingest and normalise from PSI datasets | Not built. Cards are curated manually |
+| Keyword search | Built: BM25 in `src/orbitflame/search.py` |
+| Semantic search (matching by meaning) | Not built. Keyword search misses paraphrases; see `docs/evaluation.md` |
+| Answers written by a language model | Not built. Answers quote card facts and cite them |
+| Decline when unsure | Built: weighted coverage check in `search.py` and `answer.py` |
+| Automatic check that each statement traces to a card | Partly: answers are copied from card facts, so they trace by construction; nothing checks the cards against the sources except `docs/verification_checklist.md`, which a person must work through |
+| Search, compare and visualise views | Built: `dashboard/index.html` and the command line |
+
