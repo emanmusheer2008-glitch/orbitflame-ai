@@ -6,7 +6,7 @@
 
 **Find, compare and cite NASA's microgravity-combustion experiments from one place, with every fact linked to its source.**
 
-> **Status and honesty note.** OrbitFlame AI began as research and a system design for the NASA International Space Apps Challenge 2026 challenge *Flame in Freefall*. The team's project was **not submitted**. In December 2026, after the event, the design was turned into a small working prototype with AI assistance, so that the idea could be tested and learned from. The prototype was not part of any hackathon entry. It covers one small problem (finding and comparing experiments with sources) and leaves the larger design unbuilt; see [what is and is not built](docs/design.md#built-and-not-built).
+> **Status.** OrbitFlame AI began as research and a system design for the NASA International Space Apps Challenge 2026 challenge *Flame in Freefall*. In December 2026 the design was turned into a small working prototype with AI assistance, so that the idea could be tested and learned from. It covers one small problem (finding and comparing experiments with sources) and leaves the larger design unbuilt; see [what is and is not built](docs/design.md#built-and-not-built).
 
 ## The problem
 
